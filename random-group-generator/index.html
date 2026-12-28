@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Group Generator for the Classroom — Free, with Keep-Apart Pairs | DevTech Labs</title>
+<meta name="description" content="Free random group generator for teachers: paste your class list, choose group size or number of groups, add keep-apart pairs, then copy, print or project balanced groups. Names stay in your browser — never uploaded.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/random-group-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Random Group Generator for the Classroom">
+<meta property="og:description" content="Balanced random groups with keep-apart pairs, projector mode and print. Your class list never leaves your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/random-group-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Random Group Generator for the Classroom">
+<meta name="twitter:description" content="Fair, balanced classroom groups in seconds — private saved class list, keep-apart pairs, projector mode.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Random Group Generator for the Classroom","url":"https://class.devtechlabs.xyz/random-group-generator/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Random Group Generator","item":"https://class.devtechlabs.xyz/random-group-generator/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I make groups of a specific size?","acceptedAnswer":{"@type":"Answer","text":"Choose 'Students per group', enter the size (for example 4), and press Generate. A class of 30 becomes 8 groups — six groups of 4 and two groups of 3 — so sizes never differ by more than one."}},
+{"@type":"Question","name":"How do keep-apart pairs work?","acceptedAnswer":{"@type":"Answer","text":"Write one pair per line, like 'Ben, Hugo'. The generator keeps shuffling until those two students land in different groups. Pairs are saved in your browser alongside your class list."}},
+{"@type":"Question","name":"What if the keep-apart pairs cannot all be satisfied?","acceptedAnswer":{"@type":"Answer","text":"With very small groups or many pairs it can be mathematically impossible. The tool then shows the closest result it found and names the pairs it could not separate, so you can relax a rule or change the group size."}},
+{"@type":"Question","name":"Are the groups really random and fair?","acceptedAnswer":{"@type":"Answer","text":"Yes. Names are shuffled with your browser's cryptographic random number generator and dealt evenly into groups, so every student has the same chance of landing in any group and group sizes stay balanced."}},
+{"@type":"Question","name":"Is my class list uploaded or stored online?","acceptedAnswer":{"@type":"Answer","text":"No. Names and keep-apart pairs are stored only in your browser's localStorage and shared between the tools on this site. Nothing is sent to a server and there are no accounts."}},
+{"@type":"Question","name":"Can I show the groups on the classroom projector?","acceptedAnswer":{"@type":"Answer","text":"Yes — press Projector mode for a full-screen, large-type view students can read from the back of the room. You can reshuffle from inside projector mode too."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the group generator</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/" aria-current="page">Groups</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Random Group Generator</p>
+    <h1>Random Group Generator for the Classroom</h1>
+    <p class="lede">Turn your class list into fair, balanced groups in seconds — by group size or by number of groups, with keep-apart pairs for students who work better apart. Copy, print, or put it straight on the projector.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> your class list and keep-apart pairs are saved only in this browser and shared with the <a href="/seating-chart-generator/">seating chart</a> and <a href="/random-name-picker/">name picker</a>. Names are never uploaded — there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Your class &amp; settings</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="9" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <label class="field" id="mode-label">How should groups be sized?</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="mode" value="size" checked> Students per group</label>
+        <label><input type="radio" name="mode" value="count"> Number of groups</label>
+      </div>
+
+      <label class="field" for="group-value">Group size / number of groups</label>
+      <input type="number" id="group-value" value="4" min="1" max="60" inputmode="numeric">
+
+      <label class="field" for="keep-apart">Keep apart (optional, one pair per line)</label>
+      <textarea id="keep-apart" rows="3" placeholder="Ben, Hugo&#10;Isla, Rosa" autocomplete="off" spellcheck="false" style="min-height:84px"></textarea>
+      <p class="saved-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Keep-apart pairs are saved in this browser too, so you set them once for the term.
+      </p>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Generate groups</button>
+        <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle again</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="results-head">
+        <h2>Your groups</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print</button>
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg>
+        <p><strong>No groups yet.</strong><br>Add your class list, pick a group size, and press <em>Generate groups</em>. Balanced groups appear here, ready to project or print.</p>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to use the group generator</h2>
+      <ol>
+        <li><strong>Paste your class list</strong>, one name per line. It saves automatically in this browser — next lesson, it will already be here, and it also feeds the <a href="/seating-chart-generator/">seating chart generator</a> and <a href="/random-name-picker/">name picker</a>.</li>
+        <li><strong>Choose how to split.</strong> “Students per group” suits activities with a fixed team size; “Number of groups” suits stations or table groups where the count matters more than the size.</li>
+        <li><strong>Add keep-apart pairs</strong> if needed — one pair per line, separated by a comma. Spell names exactly as they appear in your list.</li>
+        <li><strong>Generate, then share.</strong> Project the groups in big type, copy them into your slides or planner, or print a clean sheet with no menus or buttons.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Example: a Year 6 science lesson</h3>
+        <p>Mrs Patel has 29 students and wants investigation teams of 4. She pastes her saved list (already there from last week), leaves “Students per group” on 4, and adds one keep-apart pair for two friends who derail each other during practicals.</p>
+        <p>The generator produces 8 groups — five groups of 4 and three groups of 3 — with the pair separated. She presses <strong>Projector mode</strong>, students find their names in large type, and the class is seated in under two minutes. Next lesson she presses Shuffle again for completely new teams.</p>
+      </div>
+
+      <h2>Tips from the classroom</h2>
+      <ul>
+        <li><strong>Use first names or initials.</strong> The tools never need surnames, and shorter names are easier to read on the projector.</li>
+        <li><strong>Set keep-apart pairs once.</strong> They are saved with your list, so behaviour-based separations carry across the whole term without re-typing.</li>
+        <li><strong>Reshuffle publicly.</strong> Generating groups on the projector, in front of the class, ends “that's not fair” debates before they start — students watch the randomness happen.</li>
+        <li><strong>Pairs for think-pair-share:</strong> set students per group to 2. With an odd class size you get one trio, which works well for discussion.</li>
+        <li><strong>Number the tables to match.</strong> Group 1 goes to table 1, and so on — movement is faster and quieter.</li>
+      </ul>
+
+      <h2>Is it actually fair? How the randomness works</h2>
+      <p>Yes — and it is worth knowing why, because students will ask. When you press Generate, the tool shuffles your list using your browser's built-in cryptographic random number generator (the same source of randomness used for security features), then deals names one at a time into the groups, like dealing cards. Dealing is what keeps group sizes balanced: they can never differ by more than one student.</p>
+      <p>If you set keep-apart pairs, the tool checks the result and quietly reshuffles until every pair is separated. That slightly changes the odds — separated pairs can never be together, by design — but every other combination remains equally likely. There is no memory between shuffles: last lesson's groups do not influence this lesson's, which is exactly what “random” should mean. If you want variety across weeks, simply shuffle again.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Two students with the same first name.</strong> Add an initial (“Ava M”, “Ava S”) — identical lines are treated as duplicates and removed.</li>
+        <li><strong>Keep-apart spelling mismatches.</strong> “Ben, Hugo” only works if both names match your list exactly. The tool warns you about names it cannot find.</li>
+        <li><strong>Too many keep-apart rules for tiny groups.</strong> Pairs of 2 with lots of separations can be impossible; the tool tells you which pairs it could not separate so you can adjust.</li>
+        <li><strong>Expecting the list on another computer.</strong> Names are never uploaded, so the list lives in this browser only. On a shared staffroom machine, clear it when you finish.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How do I make groups of a specific size?</summary><p>Choose “Students per group”, enter the size (for example 4), and press Generate. A class of 30 becomes 8 groups — six groups of 4 and two groups of 3 — so sizes never differ by more than one.</p></details>
+        <details><summary>How do keep-apart pairs work?</summary><p>Write one pair per line, like “Ben, Hugo”. The generator keeps shuffling until those two students land in different groups. Pairs are saved in your browser alongside your class list.</p></details>
+        <details><summary>What if the keep-apart pairs cannot all be satisfied?</summary><p>With very small groups or many pairs it can be mathematically impossible. The tool then shows the closest result it found and names the pairs it could not separate, so you can relax a rule or change the group size.</p></details>
+        <details><summary>Are the groups really random and fair?</summary><p>Yes. Names are shuffled with your browser's cryptographic random number generator and dealt evenly into groups, so every student has the same chance of landing in any group and group sizes stay balanced.</p></details>
+        <details><summary>Is my class list uploaded or stored online?</summary><p>No. Names and keep-apart pairs are stored only in your browser's localStorage and shared between the tools on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I show the groups on the classroom projector?</summary><p>Yes — press Projector mode for a full-screen, large-type view students can read from the back of the room. You can reshuffle from inside projector mode too.</p></details>
+      </div>
+      <p class="updated">Last updated 28 December 2026 · Free tool by <a href="/about/">DevTech Labs</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related">
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>Seating Chart Generator</h3>
+          <p>Shuffle the same class into rows and columns, flip to teacher view, and print.</p>
+          <a class="go" href="/seating-chart-generator/">Build a seating chart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Pick a student fairly with a wheel or list — with a no-repeat option for cold-calling.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: class groups">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <h2>Your groups</h2>
+  <div id="projector-body"></div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-shuffle">Shuffle again</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/groups.js" defer></script>
+</body>
+</html>

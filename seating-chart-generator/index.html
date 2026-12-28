@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seating Chart Generator for Teachers — Shuffle, Teacher View &amp; Print | DevTech Labs</title>
+<meta name="description" content="Free seating chart generator: set rows and columns, shuffle your class into seats, flip to teacher view, handle empty seats, then print or project. Your saved class list stays in your browser — never uploaded.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/seating-chart-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Seating Chart Generator for Teachers">
+<meta property="og:description" content="Shuffle students into a rows-and-columns seating plan with teacher view, empty seats, print and projector modes. Names never leave your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/seating-chart-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Seating Chart Generator for Teachers">
+<meta name="twitter:description" content="A fair shuffled seating plan in seconds — teacher view, print-friendly, private saved class list.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Seating Chart Generator","url":"https://class.devtechlabs.xyz/seating-chart-generator/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Seating Chart Generator","item":"https://class.devtechlabs.xyz/seating-chart-generator/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I match the chart to my classroom layout?","acceptedAnswer":{"@type":"Answer","text":"Count the rows of desks from front to back and the columns from left to right, then enter those numbers. A common room of 5 rows by 6 columns gives 30 seats."}},
+{"@type":"Question","name":"What is teacher view?","acceptedAnswer":{"@type":"Answer","text":"Teacher view flips the chart 180 degrees so it matches what you see standing at the front facing the class. Student view matches what students see facing the board. Print whichever view you will read from."}},
+{"@type":"Question","name":"What happens if there are more seats than students?","acceptedAnswer":{"@type":"Answer","text":"The spare seats are shown as dashed 'Empty' seats at the back of the room, so you can see exactly where the gaps are. If there are more students than seats, the tool names who has no seat so you can add a row or column."}},
+{"@type":"Question","name":"Can I keep certain students apart in the seating chart?","acceptedAnswer":{"@type":"Answer","text":"The seating shuffle is fully random. If a shuffle seats two students together who should be apart, press Shuffle again — or use the group generator's saved keep-apart pairs when forming work groups."}},
+{"@type":"Question","name":"Is my class list uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Your list is saved only in your browser's localStorage and shared with the group generator and name picker on this site. Nothing is sent to a server and there are no accounts."}},
+{"@type":"Question","name":"Can I print the seating chart for my desk or a cover teacher?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print produces a clean chart with no menus or buttons. Teacher view is usually the best choice for a desk copy or cover lesson."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the seating chart generator</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/seating-chart-generator/" aria-current="page">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Seating Chart Generator</p>
+    <h1>Seating Chart Generator</h1>
+    <p class="lede">Set your room's rows and columns, shuffle your class into seats, flip to teacher view, and print a clean plan for your desk — or project it so students can find their seats themselves.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> this uses the same saved class list as the <a href="/random-group-generator/">group generator</a> and <a href="/random-name-picker/">name picker</a>, stored only in this browser. Names are never uploaded — there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Your class &amp; room</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="9" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label class="field" for="rows">Rows (front to back)</label>
+          <input type="number" id="rows" value="5" min="1" max="12" inputmode="numeric">
+        </div>
+        <div>
+          <label class="field" for="cols">Columns (left to right)</label>
+          <input type="number" id="cols" value="6" min="1" max="12" inputmode="numeric">
+        </div>
+      </div>
+
+      <label class="field" id="view-label">Chart orientation</label>
+      <div class="check-row" role="group" aria-labelledby="view-label">
+        <label><input type="checkbox" id="teacher-view"> Teacher view (flip grid)</label>
+      </div>
+      <p class="saved-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Teacher view matches what you see from the front of the room — best for your desk copy.
+      </p>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Shuffle into seats</button>
+        <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle again</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="results-head">
+        <h2>Your seating chart</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print</button>
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>
+        <p><strong>No seating chart yet.</strong><br>Add your class list, set your rows and columns, and press <em>Shuffle into seats</em>.</p>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to use the seating chart generator</h2>
+      <ol>
+        <li><strong>Check your class list.</strong> It is the same saved list used by the <a href="/random-group-generator/">group generator</a> and <a href="/random-name-picker/">name picker</a> — if you have used either, your names are already here.</li>
+        <li><strong>Measure your room in desks.</strong> Rows run front to back, columns left to right (as students face the board). A typical 5 × 6 room seats 30.</li>
+        <li><strong>Shuffle.</strong> Every student gets an equally likely seat. Spare seats appear as dashed “Empty” seats; if students outnumber seats, the tool names who is left standing.</li>
+        <li><strong>Flip and print.</strong> Turn on teacher view for your desk copy, keep student view for the projector, and print a clean chart with no menus.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Example: new term, new seats</h3>
+        <p>Mr Okafor's room has 5 rows of 6 desks — 30 seats — and his class has 27 students. He shuffles once, checks the three empty seats fall at the back where he wants a quiet reading corner, then switches to <strong>teacher view</strong> and prints two copies: one for his desk, one for the cover folder.</p>
+        <p>On the first morning he projects the student view instead. Students find their own names, sit down, and nobody can claim the plan was rigged — they watched it shuffle.</p>
+      </div>
+
+      <h2>Tips for a seating plan that lasts</h2>
+      <ul>
+        <li><strong>Shuffle in public, adjust in private.</strong> A visible random shuffle buys fairness; afterwards, quietly swap the one or two seats your professional judgement says must change.</li>
+        <li><strong>Print teacher view for cover lessons.</strong> A cover teacher standing at the front needs the chart oriented to their eyes, not the students'.</li>
+        <li><strong>Use empty seats deliberately.</strong> A gap beside a student who needs space, or an empty front row for a class that crowds the board, is a feature — the dashed seats show you exactly where the gaps landed.</li>
+        <li><strong>Reshuffle every half-term.</strong> Fresh neighbours build new working relationships; the saved list means a reshuffle takes ten seconds.</li>
+        <li><strong>First names or initials only.</strong> Shorter labels stay readable when the grid is projected or printed small.</li>
+      </ul>
+
+      <h2>Fairness: how the shuffle works</h2>
+      <p>The generator shuffles your whole list using your browser's cryptographic random number generator, then fills seats in order from the front. Every ordering of your class is equally likely, so every student has exactly the same chance of a front seat, a back seat, or a window seat. There is no hidden weighting and no memory of previous charts.</p>
+      <p>One honest caveat: pure randomness sometimes seats best friends together or puts a shy student at the front. That is not the tool being unfair — it is what fair looks like. Shuffle again, or swap two names by hand on the printed copy; your judgement on top of a fair starting point is good teaching, not cheating.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Counting columns from the teacher's side.</strong> Columns are counted as students see them facing the board. If your printed chart looks mirrored, you needed teacher view.</li>
+        <li><strong>Forgetting the odd desk.</strong> If your room has a stray desk that breaks the grid, include it in the count and treat its seat as an “Empty” buffer, or drop a column and accept one fuller row.</li>
+        <li><strong>Duplicate first names.</strong> Add initials (“Ava M”, “Ava S”) — identical lines are de-duplicated automatically.</li>
+        <li><strong>Expecting the list on another device.</strong> Names never leave this browser, by design. Paste the list once on each device you teach from.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How do I match the chart to my classroom layout?</summary><p>Count the rows of desks from front to back and the columns from left to right, then enter those numbers. A common room of 5 rows by 6 columns gives 30 seats.</p></details>
+        <details><summary>What is teacher view?</summary><p>Teacher view flips the chart 180 degrees so it matches what you see standing at the front facing the class. Student view matches what students see facing the board. Print whichever view you will read from.</p></details>
+        <details><summary>What happens if there are more seats than students?</summary><p>The spare seats are shown as dashed “Empty” seats at the back of the room, so you can see exactly where the gaps are. If there are more students than seats, the tool names who has no seat so you can add a row or column.</p></details>
+        <details><summary>Can I keep certain students apart in the seating chart?</summary><p>The seating shuffle is fully random. If a shuffle seats two students together who should be apart, press Shuffle again — or use the <a href="/random-group-generator/">group generator's</a> saved keep-apart pairs when forming work groups.</p></details>
+        <details><summary>Is my class list uploaded anywhere?</summary><p>No. Your list is saved only in your browser's localStorage and shared with the group generator and name picker on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I print the seating chart for my desk or a cover teacher?</summary><p>Yes. Print produces a clean chart with no menus or buttons. Teacher view is usually the best choice for a desk copy or cover lesson.</p></details>
+      </div>
+      <p class="updated">Last updated 28 December 2026 · Free tool by <a href="/about/">DevTech Labs</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related">
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Balanced groups by size or count, with saved keep-apart pairs.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Pick a student fairly with a wheel or list — with a no-repeat option.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: seating chart">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <h2>Find your seat</h2>
+  <div id="projector-body"></div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-shuffle">Shuffle again</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/seating.js" defer></script>
+</body>
+</html>

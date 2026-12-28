@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Student Picker — Name Wheel &amp; List Picker for Teachers | DevTech Labs</title>
+<meta name="description" content="Free random student picker for the classroom: spin the name wheel or use list mode, with no-repeat until everyone has had a turn and remove-winner options. Projector mode included. Names stay in your browser — never uploaded.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/random-name-picker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Random Student Picker — Name Wheel for Teachers">
+<meta property="og:description" content="Fair cold-calling with a spinning wheel or list, no-repeat rounds and projector mode. Your class list never leaves your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/random-name-picker/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Random Student Picker — Name Wheel for Teachers">
+<meta name="twitter:description" content="Pick a student fairly in seconds: wheel + list modes, no-repeat, remove winner, projector mode.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Random Student Picker","url":"https://class.devtechlabs.xyz/random-name-picker/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Random Name Picker","item":"https://class.devtechlabs.xyz/random-name-picker/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between no-repeat and remove winner?","acceptedAnswer":{"@type":"Answer","text":"No-repeat guarantees everyone is picked once before anyone is picked twice, then a fresh round starts automatically. Remove winner takes each picked student out until you press Reset — best for prizes, jobs and choosing a fixed number of students."}},
+{"@type":"Question","name":"Is the wheel really random, or does it favour some names?","acceptedAnswer":{"@type":"Answer","text":"The winner is chosen first with your browser's cryptographic random number generator, giving every name an equal chance, and the wheel then spins to land on that name. Segment size never affects the odds."}},
+{"@type":"Question","name":"Why did the same student get picked twice in a row?","acceptedAnswer":{"@type":"Answer","text":"With both options off, every spin is independent, so repeats — even back-to-back repeats — are expected occasionally. Turn on no-repeat if you want guaranteed turns for everyone."}},
+{"@type":"Question","name":"How many names can the wheel hold?","acceptedAnswer":{"@type":"Answer","text":"A typical class of 20–35 works beautifully. With very long lists the segments get thin and labels are hidden past 40 names; list mode stays readable for large groups."}},
+{"@type":"Question","name":"Are student names uploaded or stored online?","acceptedAnswer":{"@type":"Answer","text":"No. Your class list is saved only in your browser's localStorage and shared with the group generator and seating chart on this site. Nothing is sent to a server and there are no accounts."}},
+{"@type":"Question","name":"Can students see the pick on the projector?","acceptedAnswer":{"@type":"Answer","text":"Yes — projector mode shows the picked name in huge type and lets you pick again without leaving full screen."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the name picker</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/" aria-current="page">Name Picker</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Random Name Picker</p>
+    <h1>Random Student Picker</h1>
+    <p class="lede">Choose a student fairly — spin the wheel for drama, or flash through the list for speed. Turn on no-repeat and everyone gets a turn before anyone is picked twice.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> this uses the same saved class list as the <a href="/random-group-generator/">group generator</a> and <a href="/seating-chart-generator/">seating chart</a>, stored only in this browser. Names are never uploaded — there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Your class &amp; options</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="8" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <label class="field" id="mode-label">Picker style</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="pick-mode" value="wheel" checked> Spinning wheel</label>
+        <label><input type="radio" name="pick-mode" value="list"> Name list</label>
+      </div>
+
+      <label class="field" id="options-label">Fairness options</label>
+      <div class="check-row" role="group" aria-labelledby="options-label">
+        <label><input type="checkbox" id="no-repeat" checked> No repeat until all picked</label>
+        <label><input type="checkbox" id="remove-winner"> Remove winner</label>
+      </div>
+      <p class="saved-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        No-repeat restarts automatically each round. Remove winner keeps students out until you reset — handy for prizes and class jobs.
+      </p>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="spin-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5"/></svg>
+          Pick a student</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Reset picker</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel picker-stage">
+      <div class="results-head" style="width:100%;margin-bottom:0">
+        <h2>Who's next?</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <div class="wheel-wrap" id="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="860" height="860" role="img" aria-label="Spinning wheel containing your class names"></canvas>
+      </div>
+      <div class="list-stage" id="list-stage" style="display:none"></div>
+      <div class="winner-banner" aria-live="polite">
+        <div class="label">Picked</div>
+        <div class="name" id="winner-name">—</div>
+      </div>
+      <p class="pool-note" id="pool-note"></p>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to use the random student picker</h2>
+      <ol>
+        <li><strong>Check your class list.</strong> It is shared with the <a href="/random-group-generator/">group generator</a> and <a href="/seating-chart-generator/">seating chart</a>, so if you have set it up once, it is ready here.</li>
+        <li><strong>Pick a style.</strong> The wheel builds suspense and reads well from the back of the room; list mode is faster and shows who has already had a turn.</li>
+        <li><strong>Choose your fairness rule.</strong> No-repeat for questioning (everyone answers before anyone repeats), remove-winner for prizes and jobs, or neither for pure chance.</li>
+        <li><strong>Press “Pick a student”</strong> — or open projector mode and pick from full screen.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Example: cold-calling without the groans</h3>
+        <p>Ms Chen asks questions all lesson and hates picking the same confident hands. She leaves <strong>no-repeat</strong> on and uses list mode: picked students grey out, so the class can see the round progressing fairly. By the end of the lesson 18 of her 28 students have answered — and the quieter half know their turn is coming, so they stay ready.</p>
+        <p>On Friday she switches to the wheel with <strong>remove winner</strong> for the class prize draw, resetting only when the prizes run out.</p>
+      </div>
+
+      <h2>Tips for fair, friendly picking</h2>
+      <ul>
+        <li><strong>Project it.</strong> When students watch the wheel spin, “you always pick me” complaints disappear — the randomness is public.</li>
+        <li><strong>No-repeat for questioning, remove-winner for rewards.</strong> They sound similar but do different jobs; the note under the options explains the difference.</li>
+        <li><strong>Give think time first.</strong> Ask the question, wait ten seconds, <em>then</em> spin — everyone prepares an answer because anyone could be picked.</li>
+        <li><strong>Let the picked student spin next.</strong> It turns cold-calling into a ritual students enjoy rather than dread.</li>
+        <li><strong>Absent today?</strong> Temporarily delete the name from the list — but remember to add it back; the list is saved exactly as you leave it.</li>
+      </ul>
+
+      <h2>Fairness: how the pick is made</h2>
+      <p>The winner is chosen before the wheel moves. The tool asks your browser's cryptographic random number generator for a number, maps it evenly onto the names still in the picker, and only then animates the wheel to land on that name. Every eligible student has exactly the same probability — 1 in 28 for a class of 28 — regardless of segment size, name length or position on the wheel.</p>
+      <p>With no-repeat on, picked names leave the pool until the round completes, so late in a round the remaining students' chances rise — that is the point: by the end, everyone has had exactly one turn. With both options off, each spin is independent, and occasional repeats (even twice in a row) are a normal feature of real randomness, not a bug.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Turning on both options without realising.</strong> Remove winner wins: students stay out until you reset, even if no-repeat is also ticked.</li>
+        <li><strong>Duplicate first names.</strong> Use initials (“Ava M”, “Ava S”) — identical lines are de-duplicated, which would silently halve that name's chance.</li>
+        <li><strong>Expecting the round to survive a refresh.</strong> Your class list is saved, but who has been picked this round is not — a refresh starts a fresh round.</li>
+        <li><strong>Huge lists on the wheel.</strong> Past about 40 names the segments are too thin to label; list mode stays clear.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What is the difference between no-repeat and remove winner?</summary><p>No-repeat guarantees everyone is picked once before anyone is picked twice, then a fresh round starts automatically. Remove winner takes each picked student out until you press Reset — best for prizes, jobs and choosing a fixed number of students.</p></details>
+        <details><summary>Is the wheel really random, or does it favour some names?</summary><p>The winner is chosen first with your browser's cryptographic random number generator, giving every name an equal chance, and the wheel then spins to land on that name. Segment size never affects the odds.</p></details>
+        <details><summary>Why did the same student get picked twice in a row?</summary><p>With both options off, every spin is independent, so repeats — even back-to-back repeats — are expected occasionally. Turn on no-repeat if you want guaranteed turns for everyone.</p></details>
+        <details><summary>How many names can the wheel hold?</summary><p>A typical class of 20–35 works beautifully. With very long lists the segments get thin and labels are hidden past 40 names; list mode stays readable for large groups.</p></details>
+        <details><summary>Are student names uploaded or stored online?</summary><p>No. Your class list is saved only in your browser's localStorage and shared with the group generator and seating chart on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can students see the pick on the projector?</summary><p>Yes — projector mode shows the picked name in huge type and lets you pick again without leaving full screen.</p></details>
+      </div>
+      <p class="updated">Last updated 28 December 2026 · Free tool by <a href="/about/">DevTech Labs</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related">
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Balanced groups by size or count, with saved keep-apart pairs.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>Seating Chart Generator</h3>
+          <p>Shuffle the same class into rows and columns, flip to teacher view, and print.</p>
+          <a class="go" href="/seating-chart-generator/">Build a seating chart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: picked student">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <div class="big-winner">
+    <div class="label">Picked</div>
+    <div class="name" id="projector-name">Ready?</div>
+  </div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-pick">Pick a student</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/picker.js" defer></script>
+</body>
+</html>
