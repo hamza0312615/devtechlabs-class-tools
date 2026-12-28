@@ -89,18 +89,141 @@
     var count = groupCountFor(names, mode, value);
     if (count === 0) return { groups: [], violations: [] };
     var pairs = keepApartPairs || [];
-    var attempts = pairs.length ? (maxAttempts || 3000) : 1;
+    function score(pairs) {
+      var violations = countViolations(pairs, keepApart);
+      var repeats = [];
+      if (avoidRepeats) {
+        pairs.forEach(function (group) {
+          for (var i = 0; i < group.length; i++) {
+            for (var j = i + 1; j < group.length; j++) {
+              if (inHistory(pairKey(group[i], group[j]))) repeats.push([group[i], group[j]]);
+            }
+          }
+        });
+      }
+      return { pairs: pairs, violations: violations, repeats: repeats,
+               cost: violations.length * 100 + repeats.length };
+    }
+
+    /* Hill-climbing repair: swap one student between two groups whenever
+       it lowers the cost (keep-apart violations weigh far more than repeat
+       partnerships). Group sizes never change, so pairs stay pairs, the
+       trio stays a trio and a solo stays solo. */
+    function repair(start) {
+      var current = score(start.pairs.map(function (g) { return g.slice(); }));
+      for (var step = 0; step < 80 && current.cost > 0; step++) {
+        var bestSwap = null;
+        for (var i = 0; i < current.pairs.length; i++) {
+          for (var j = i + 1; j < current.pairs.length; j++) {
+            for (var a = 0; a < current.pairs[i].length; a++) {
+              for (var b = 0; b < current.pairs[j].length; b++) {
+                var trial = current.pairs.map(function (g) { return g.slice(); });
+                var tmp = trial[i][a]; trial[i][a] = trial[j][b]; trial[j][b] = tmp;
+                var scored = score(trial);
+                if (scored.cost < current.cost && (!bestSwap || scored.cost < bestSwap.cost)) {
+                  bestSwap = scored;
+                }
+              }
+            }
+          }
+        }
+        if (!bestSwap) break;
+        current = bestSwap;
+      }
+      return current;
+    }
+
+    var constrained = keepApart.length > 0 || avoidRepeats;
+    var attempts = constrained ? (opts.maxAttempts || 300) : 1;
     var best = null;
     for (var attempt = 0; attempt < attempts; attempt++) {
-      var shuffled = shuffle(names);
-      var groups = [];
-      for (var g = 0; g < count; g++) groups.push([]);
-      shuffled.forEach(function (name, i) { groups[i % count].push(name); });
-      var violations = countViolations(groups, pairs);
-      if (!best || violations.length < best.violations.length) {
-        best = { groups: groups, violations: violations };
+      var scored = score(build(shuffle(names)));
+      if (!best || scored.cost < best.cost) best = scored;
+      if (best.cost === 0) break;
+    }
+    /* If shuffling alone could not satisfy every rule, repair the best
+       attempt with swaps, restarting from fresh shuffles a few times. */
+    for (var restart = 0; constrained && best.cost > 0 && restart < 8; restart++) {
+      var repaired = repair(restart === 0 ? best : score(build(shuffle(names))));
+      if (repaired.cost < best.cost) best = repaired;
+    }
+    return { pairs: best.pairs, violations: best.violations, repeats: best.repeats };
+  }
+
+  /* Stable key for an unordered partnership, used for repeat history. */
+  function pairKey(a, b) {
+    return a < b ? a + "\u0000" + b : b + "\u0000" + a;
+  }
+
+  /* Every partnership inside a set of pairs/trios (a trio holds 3). */
+  function partnershipKeys(pairs) {
+    var keys = [];
+    (pairs || []).forEach(function (group) {
+      for (var i = 0; i < group.length; i++) {
+        for (var j = i + 1; j < group.length; j++) keys.push(pairKey(group[i], group[j]));
       }
-      if (violations.length === 0) break;
+    });
+    return keys;
+  }
+
+  /* Random pairs. Options:
+       odd: "trio" (one group of 3) or "solo" (one student alone)
+            when the class size is odd. Even classes always get pairs.
+       keepApartPairs: [[a, b], ...] who must not share a pair/trio.
+       history: array (or Set-like with .has) of pairKey() strings from
+            earlier rounds; when avoidRepeats is true the search prefers
+            partnerships that are not in the history.
+     Retries shuffles, keeping the best attempt: fewest keep-apart
+     violations first, then fewest repeat partnerships. Returns
+     { pairs, violations, repeats } where repeats lists the repeated
+     partnerships as [a, b] (empty when a fresh matching was found). */
+  function makePairs(names, options) {
+    var opts = options || {};
+    var odd = opts.odd === "solo" ? "solo" : "trio";
+    var keepApart = opts.keepApartPairs || [];
+    var history = opts.history || [];
+    var inHistory = typeof history.has === "function"
+      ? function (k) { return history.has(k); }
+      : (function () {
+          var set = {};
+          history.forEach(function (k) { set[k] = true; });
+          return function (k) { return !!set[k]; };
+        })();
+    var avoidRepeats = !!opts.avoidRepeats && (history.length > 0 || (history.size || 0) > 0);
+    if (!names || names.length === 0) return { pairs: [], violations: [], repeats: [] };
+    if (names.length === 1) return { pairs: [[names[0]]], violations: [], repeats: [] };
+
+    function build(shuffled) {
+      var groups = [];
+      var rest = shuffled;
+      if (shuffled.length % 2 === 1) {
+        if (odd === "solo") { groups.push([shuffled[0]]); rest = shuffled.slice(1); }
+        else { groups.push(shuffled.slice(0, 3)); rest = shuffled.slice(3); }
+      }
+      for (var i = 0; i < rest.length; i += 2) groups.push([rest[i], rest[i + 1]]);
+      return groups;
+    }
+
+    var attempts = (keepApart.length || avoidRepeats) ? (opts.maxAttempts || 2500) : 1;
+    var best = null;
+    for (var attempt = 0; attempt < attempts; attempt++) {
+      var pairs = build(shuffle(names));
+      var violations = countViolations(pairs, keepApart);
+      var repeats = [];
+      if (avoidRepeats) {
+        pairs.forEach(function (group) {
+          for (var i = 0; i < group.length; i++) {
+            for (var j = i + 1; j < group.length; j++) {
+              if (inHistory(pairKey(group[i], group[j]))) repeats.push([group[i], group[j]]);
+            }
+          }
+        });
+      }
+      if (!best || violations.length < best.violations.length ||
+          (violations.length === best.violations.length && repeats.length < best.repeats.length)) {
+        best = { pairs: pairs, violations: violations, repeats: repeats };
+      }
+      if (best.violations.length === 0 && best.repeats.length === 0) break;
     }
     return best;
   }
@@ -286,6 +409,7 @@
     shuffle: shuffle, randomInt: randomInt,
     groupCountFor: groupCountFor, makeGroups: makeGroups,
     countViolations: countViolations,
+    pairKey: pairKey, partnershipKeys: partnershipKeys, makePairs: makePairs,
     makeSeating: makeSeating, flipGrid: flipGrid, createPool: createPool,
     bindClassList: bindClassList, bindKeepApart: bindKeepApart,
     escapeHtml: escapeHtml, openProjector: openProjector,

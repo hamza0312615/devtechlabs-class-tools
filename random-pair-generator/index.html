@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Pair Generator for Classrooms — No Repeat Partners</title>
+<meta name="description" content="Free random pair generator for teachers: pair up your class, handle odd numbers with a trio or solo, avoid repeat partners, then copy, print or project. Names stay in your browser.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/random-pair-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Random Pair Generator for Classrooms">
+<meta property="og:description" content="Fair classroom pairs with keep-apart rules, no-repeat partner history and projector mode. Your class list never leaves your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/random-pair-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Random Pair Generator for Classrooms">
+<meta name="twitter:description" content="Pair up the whole class in seconds — odd-number trio or solo, keep-apart pairs, no repeat partners, projector-ready.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Random Pair Generator","item":"https://class.devtechlabs.xyz/random-pair-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the pair generator</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/" aria-current="page">Pairs</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Random Pair Generator</p>
+    <h1>Random Pair Generator for the Classroom</h1>
+    <p class="lede">Pair up your whole class in seconds — for think-pair-share, reading buddies, peer feedback and lab partners. Odd number of students? Choose one trio or one solo. Partners do not repeat from round to round, and keep-apart rules are respected.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> your class list, keep-apart pairs and partner history are saved only in this browser and shared with the <a href="/random-group-generator/">group generator</a>, <a href="/seating-chart-generator/">seating chart</a> and <a href="/random-name-picker/">name picker</a>. Names are never uploaded — there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Your class &amp; settings</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="9" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <label class="field" id="odd-label">If the class size is odd…</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="odd-label">
+        <label><input type="radio" name="odd" value="trio" checked> One trio</label>
+        <label><input type="radio" name="odd" value="solo"> One solo</label>
+      </div>
+      <p class="hint" style="margin-top:8px">A trio suits discussion. A solo suits independent work, or pairing that student with you.</p>
+
+      <label class="field" id="repeat-label">Repeat partners</label>
+      <div class="check-row">
+        <label><input type="checkbox" id="avoid-repeats" checked> Avoid repeat partners</label>
+      </div>
+      <div class="history-row">
+        <p class="saved-note" id="history-note" aria-live="polite"></p>
+        <button type="button" class="btn btn-ghost btn-small" id="reset-history-btn">Reset history</button>
+      </div>
+
+      <label class="field" for="keep-apart">Keep apart (optional, one pair per line)</label>
+      <textarea id="keep-apart" rows="3" placeholder="Ben, Hugo&#10;Isla, Rosa" autocomplete="off" spellcheck="false" style="min-height:84px"></textarea>
+      <p class="saved-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Keep-apart pairs are saved in this browser too, shared with the group generator.
+      </p>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Generate pairs</button>
+        <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle again</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="results-head">
+        <h2>Your pairs</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print</button>
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="9" r="3.4"/><circle cx="15.5" cy="9" r="3.4"/><path d="M3 20c1.2-3 3.2-4.4 5.5-4.4S12.8 17 14 20M13 15.8c2.4-.4 4.9 1 6.2 4.2"/></svg>
+        <p><strong>No pairs yet.</strong><br>Add your class list and press <em>Generate pairs</em>. Everyone gets a partner — with one trio or one solo if your class size is odd.</p>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to pair up your class</h2>
+      <ol>
+        <li><strong>Paste your class list</strong>, one name per line. It saves automatically in this browser, so next lesson it is already here — and it also feeds the <a href="/random-group-generator/">group generator</a>, <a href="/seating-chart-generator/">seating chart</a> and <a href="/random-name-picker/">name picker</a>. New here? Load the sample class to see how it works.</li>
+        <li><strong>Choose what happens with an odd number.</strong> “One trio” makes a single group of three; “One solo” leaves one student to work independently (or with you). With an even class size, everyone simply gets a partner.</li>
+        <li><strong>Add keep-apart pairs</strong> if needed — one pair per line, separated by a comma, spelled exactly as in your list. These are the same saved rules the group generator uses.</li>
+        <li><strong>Generate, then share.</strong> Project the pairs in big type so students can find their partner fast, copy them into your slides or planner, or print a clean sheet. Shuffle again whenever you want a fresh round.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: think-pair-share with 27 students</h3>
+        <p>Mr Okafor has 27 students present and wants quick discussion partners before a writing task. His class list is already saved from last week. He leaves “One trio” selected, keeps “Avoid repeat partners” on, and presses Generate.</p>
+        <p>27 is odd, so the tool makes <strong>12 pairs and 1 trio</strong> — 12 × 2 + 3 = 27, so nobody is left standing. Because partner history remembers last lesson's round, nobody is paired with the same person again. He projects the pairs, students turn to their partner, and the discussion starts within a minute. Next lesson, one more shuffle gives everyone a new partner again.</p>
+      </div>
+
+      <h2>How the pairing works — and why it is fair</h2>
+      <p>When you press Generate, the tool shuffles your whole class list using your browser's built-in cryptographic random number generator — the same source of randomness used for security features — then pairs neighbours in the shuffled list: first with second, third with fourth, and so on. With an odd class size, the first three shuffled names form the trio, or the first name works solo, depending on your setting. Because the shuffle is uniform, every student is equally likely to land next to any other student, and every student appears exactly once.</p>
+      <p>Keep-apart rules and no-repeat history add constraints, so the tool does more work: it tries many shuffles, keeps the best one, and then repairs it by swapping students between pairs whenever a swap fixes a broken rule. Keep-apart rules always win over repeat-avoidance. Those constraints do change the odds on purpose — two students you keep apart can never be partners, and yesterday's partners are unlikely to meet again — but among all the pairings that respect your rules, the result is still chosen at random, not by any pattern students could predict or game.</p>
+      <p>One honest limit: a class of 24 gives each student 23 possible partners, so after enough rounds repeats become unavoidable no matter how clever the search is. In practice a typical class gets around a dozen all-new-partner rounds before the first repeat slips in. When that happens the tool tells you exactly which partnership repeated, rather than pretending — and Reset history starts the cycle fresh, which suits a new term or a new seating plan.</p>
+
+      <h2>Pair activities that work well</h2>
+      <p>Pairs are the fastest grouping in a classroom: no furniture moves, no hiding, everyone talks. A few reliable formats:</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Activity</th><th scope="col">How the pair works</th><th scope="col">Time</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><td>Think-pair-share</td><td>Think alone, discuss with your partner, then share with the class.</td><td>3–5 min</td><td>Checking understanding before writing</td></tr>
+            <tr><td>Reading buddies</td><td>Partners take turns reading a paragraph aloud and asking one question.</td><td>10–15 min</td><td>Fluency and comprehension</td></tr>
+            <tr><td>Peer feedback</td><td>Swap work; each partner names one strength and one next step.</td><td>8–10 min</td><td>Drafts, code, lab reports</td></tr>
+            <tr><td>Explain the method</td><td>One solves aloud while the partner only asks questions, then swap.</td><td>5–8 min</td><td>Maths and science problem-solving</td></tr>
+            <tr><td>Conversation practice</td><td>Timed dialogue on a prompt card, partners switch roles halfway.</td><td>4–6 min</td><td>Languages and speaking confidence</td></tr>
+            <tr><td>Flashcard check</td><td>One quizzes from the deck, the other answers; score together.</td><td>5 min</td><td>Vocabulary and revision</td></tr>
+            <tr><td>Story retell</td><td>Partner A retells the text, partner B adds anything missed.</td><td>4–6 min</td><td>Listening and sequencing</td></tr>
+            <tr><td>Lab partners</td><td>Shared equipment, split roles: one handles, one records.</td><td>Whole lesson</td><td>Practicals and investigations</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Rotating partners with the no-repeat history is what makes these formats pay off over a term: students practise explaining, listening and disagreeing politely with many classmates, not just their friends.</p>
+
+      <h2>Common mistakes and teacher tips</h2>
+      <ul>
+        <li><strong>Two students with the same first name.</strong> Add an initial (“Ava M”, “Ava S”) — identical lines are treated as duplicates and removed.</li>
+        <li><strong>Keep-apart spelling mismatches.</strong> “Ben, Hugo” only works if both names match your list exactly. The tool warns you about names it cannot find.</li>
+        <li><strong>Shuffling until you like the result.</strong> Every generated set is saved to partner history, so reshuffling several times burns through fresh partnerships faster. Generate once, in front of the class — public randomness ends “that's not fair” debates.</li>
+        <li><strong>Forgetting the trio needs a job.</strong> Give trios a third role (questioner, reporter, timekeeper) so nobody becomes a passenger.</li>
+        <li><strong>Expecting the list on another computer.</strong> Names are never uploaded, so the list and history live in this browser only. On a shared staffroom machine, clear the saved list when you finish.</li>
+        <li><strong>Using surnames.</strong> First names or initials are plenty, and they are easier to read on the projector.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>What happens if my class has an odd number of students?</summary><p>You choose: “One trio” creates a single group of three alongside the pairs, and “One solo” leaves one student to work independently or with you. Either way every student is included exactly once — 27 students become 12 pairs plus a trio, or 13 pairs plus a solo.</p></details>
+        <details><summary>How does “avoid repeat partners” work?</summary><p>Each set of pairs you generate is saved as a round in this browser's localStorage. Next time, the generator searches for a pairing where nobody is with a previous partner, respecting keep-apart rules first. A typical class gets around a dozen all-new rounds before repeats become hard to avoid; if one slips in, the tool names it. Press Reset history to start fresh.</p></details>
+        <details><summary>Can I stop two students being paired together?</summary><p>Yes — add them to “Keep apart”, one pair per line like “Ben, Hugo”. The generator keeps searching until they are in different pairs (or different sides of a trio). The rules are saved and shared with the <a href="/random-group-generator/">group generator</a>.</p></details>
+        <details><summary>Is the pairing really random and fair?</summary><p>Yes. Your list is shuffled with your browser's cryptographic random number generator and neighbours are paired, so every student has the same chance of partnering any classmate. Keep-apart and no-repeat rules deliberately rule out some pairings, but the choice among the allowed pairings is still random.</p></details>
+        <details><summary>Are student names or partner history uploaded?</summary><p>No. The class list, keep-apart pairs and partner history are stored only in your browser's localStorage, shared between the tools on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I show pairs on the projector or print them?</summary><p>Yes — Projector mode shows pairs in full-screen large type students can read from the back of the room, and you can shuffle again without leaving it. Print gives a clean sheet with no menus, and Copy pastes the pairs into slides or your planner as plain text.</p></details>
+      </div>
+      <p class="updated">Last updated 28 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Need bigger teams? Split the same class into balanced groups by size or count, with the same keep-apart rules.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Pick one student fairly with a wheel or list — with a no-repeat option so everyone gets a turn.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>Seating Chart Generator</h3>
+          <p>Shuffle the same class into rows and columns, flip to teacher view, and print a clean chart.</p>
+          <a class="go" href="/seating-chart-generator/">Build a seating chart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: class pairs">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <h2>Your pairs</h2>
+  <div id="projector-body"></div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-shuffle">Shuffle again</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/pairs.js" defer></script>
+</body>
+</html>

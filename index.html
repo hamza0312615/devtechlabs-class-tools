@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Classroom Tools for Teachers — Groups, Seating Charts &amp; Name Picker | DevTech Labs</title>
-<meta name="description" content="Free classroom tools for teachers: random group generator, seating chart generator and random student name picker. One saved class list shared across every tool — names stay in your browser, never uploaded. No accounts, no sign-up.">
+<meta name="description" content="Free classroom tools for teachers: random group generator, random pair generator, seating chart generator and random student name picker. One saved class list shared across every tool — names stay in your browser, never uploaded. No accounts, no sign-up.">
 <link rel="canonical" href="https://class.devtechlabs.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DevTech Labs Classroom Tools">
@@ -22,7 +22,7 @@
 {"@type":"WebApplication","name":"DevTech Labs Classroom Tools","url":"https://class.devtechlabs.xyz/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Are my students' names uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Your class list is saved only in your own browser using localStorage. It is never sent to a server, there are no accounts, and no analytics ever see the names. Clearing the list or your browser data removes it completely."}},
-{"@type":"Question","name":"Do I need an account or to pay?","acceptedAnswer":{"@type":"Answer","text":"No. All three tools are free and work without sign-up. Paste your class list once and it is remembered on that device and browser."}},
+{"@type":"Question","name":"Do I need an account or to pay?","acceptedAnswer":{"@type":"Answer","text":"No. All four tools are free and work without sign-up. Paste your class list once and it is remembered on that device and browser."}},
 {"@type":"Question","name":"Does the same class list work in every tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. The group generator, seating chart generator and name picker all read one shared saved list. Edit it in any tool and the others update automatically."}},
 {"@type":"Question","name":"Will my class list follow me to another computer?","acceptedAnswer":{"@type":"Answer","text":"No — because names are never uploaded, the list lives only in the browser where you typed it. On a new device, paste the list once and it will be saved there too."}},
 {"@type":"Question","name":"Can I use these tools on a classroom projector or smartboard?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool has a projector mode with large, high-contrast type designed to be read from the back of the room."}}
@@ -39,6 +39,7 @@
     </a>
     <nav aria-label="Main">
       <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
       <a href="/seating-chart-generator/">Seating</a>
       <a href="/random-name-picker/">Name Picker</a>
       <a href="/about/">About</a>
@@ -51,7 +52,7 @@
     <div class="wrap">
       <span class="eyebrow">Free for teachers · No sign-up · Works on the projector</span>
       <h1>Classroom tools that remember your class — <span class="grad">and keep it private.</span></h1>
-      <p class="lede">Make fair random groups, shuffle a seating chart, and pick a student at random — all from <strong>one saved class list</strong> you type once. Your students' names stay in your browser and are <strong>never uploaded</strong>. No accounts, no ads in the tools, no fuss before first period.</p>
+      <p class="lede">Make fair random groups and pairs, shuffle a seating chart, and pick a student at random — all from <strong>one saved class list</strong> you type once. Your students' names stay in your browser and are <strong>never uploaded</strong>. No accounts, no ads in the tools, no fuss before first period.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/random-group-generator/">Make random groups
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -68,14 +69,20 @@
 
   <section class="block" aria-labelledby="tools-heading">
     <div class="wrap">
-      <h2 id="tools-heading">Three tools, one class list</h2>
+      <h2 id="tools-heading">Four tools, one class list</h2>
       <p class="section-lede">Most classroom randomisers make you re-type 30 names every single lesson. Here, every tool reads the same saved list — set it up once in September and it is ready all year.</p>
-      <div class="grid-3">
+      <div class="grid-2">
         <article class="card tool-card">
           <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
           <h3>Random Group Generator</h3>
           <p>Split your class into balanced groups by size or by number of groups. Add keep-apart pairs for students who should not work together, then copy, print or project the result.</p>
           <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon" style="background:#fde7f1;color:#be185d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="9" r="3.4"/><circle cx="15.5" cy="9" r="3.4"/><path d="M3 20c1.2-3 3.2-4.4 5.5-4.4S12.8 17 14 20M13 15.8c2.4-.4 4.9 1 6.2 4.2"/></svg></div>
+          <h3>Random Pair Generator</h3>
+          <p>Pair up the whole class for think-pair-share and partner work. Odd numbers become a trio or a solo, keep-apart rules apply, and partners do not repeat from round to round.</p>
+          <a class="go" href="/random-pair-generator/">Make pairs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="card tool-card">
           <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></div>
@@ -96,7 +103,7 @@
   <section class="block alt" id="class-list" aria-labelledby="list-heading">
     <div class="wrap">
       <h2 id="list-heading">Save your class list once</h2>
-      <p class="section-lede">Paste your register below — one name per line. It saves automatically in this browser and appears in all three tools. First names or initials are plenty; the tools never need surnames.</p>
+      <p class="section-lede">Paste your register below — one name per line. It saves automatically in this browser and appears in all four tools. First names or initials are plenty; the tools never need surnames.</p>
       <div class="grid-2">
         <div class="panel">
           <label class="field" for="names">Your class list (one name per line)</label>
@@ -111,7 +118,7 @@
         <div>
           <div class="steps" style="grid-template-columns:1fr;gap:16px">
             <div class="step"><h3>Paste once</h3><p>Copy names from your register or spreadsheet and paste them here. Duplicates and blank lines are cleaned up for you.</p></div>
-            <div class="step"><h3>Use every tool</h3><p>Groups, seating and the name picker all read this same list. Add a new student in any tool and the others see them too.</p></div>
+            <div class="step"><h3>Use every tool</h3><p>Groups, pairs, seating and the name picker all read this same list. Add a new student in any tool and the others see them too.</p></div>
             <div class="step"><h3>Clear any time</h3><p>One click wipes the list from this browser. Because nothing was uploaded, there is no copy anywhere else to worry about.</p></div>
           </div>
         </div>
@@ -140,8 +147,8 @@
       <h2 id="faq-heading">Frequently asked questions</h2>
       <div class="faq">
         <details><summary>Are my students' names uploaded anywhere?</summary><p>No. Your class list is saved only in your own browser using localStorage. It is never sent to a server, there are no accounts, and no analytics ever see the names. Clearing the list or your browser data removes it completely.</p></details>
-        <details><summary>Do I need an account or to pay?</summary><p>No. All three tools are free and work without sign-up. Paste your class list once and it is remembered on that device and browser.</p></details>
-        <details><summary>Does the same class list work in every tool?</summary><p>Yes. The <a href="/random-group-generator/">group generator</a>, <a href="/seating-chart-generator/">seating chart generator</a> and <a href="/random-name-picker/">name picker</a> all read one shared saved list. Edit it in any tool and the others update automatically.</p></details>
+        <details><summary>Do I need an account or to pay?</summary><p>No. All four tools are free and work without sign-up. Paste your class list once and it is remembered on that device and browser.</p></details>
+        <details><summary>Does the same class list work in every tool?</summary><p>Yes. The <a href="/random-group-generator/">group generator</a>, <a href="/random-pair-generator/">pair generator</a>, <a href="/seating-chart-generator/">seating chart generator</a> and <a href="/random-name-picker/">name picker</a> all read one shared saved list. Edit it in any tool and the others update automatically.</p></details>
         <details><summary>Will my class list follow me to another computer?</summary><p>No — because names are never uploaded, the list lives only in the browser where you typed it. On a new device, paste the list once and it will be saved there too. On a shared staffroom computer, use the clear button when you finish.</p></details>
         <details><summary>Can I use these tools on a classroom projector or smartboard?</summary><p>Yes. Every tool has a projector mode with large, high-contrast type designed to be read from the back of the room, plus print-friendly layouts for groups and seating charts.</p></details>
       </div>
@@ -164,6 +171,7 @@
         <h3>Tools</h3>
         <ul>
           <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
           <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
           <li><a href="/random-name-picker/">Random Name Picker</a></li>
         </ul>

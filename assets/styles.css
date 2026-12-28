@@ -265,3 +265,31 @@ footer.site a:hover{color:var(--violet)}
   .front-label{background:#eee;color:#000;border:1px solid #999}
 }
 .print-title{display:none}
+
+/* Pairs */
+.pair-card .pair-names{margin:0;font-size:1.28rem;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.pair-card .pair-name{display:block;word-break:break-word}
+.pair-card .pair-amp{display:block;color:var(--violet-2);font-size:.95rem;font-weight:700;line-height:1.25}
+.group-card.pair-card.trio{border-top-color:var(--rose)}
+.group-card.pair-card.solo{border-top-color:var(--amber);border-style:dashed;background:#fffaf0}
+.history-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-top:10px}
+.history-row .saved-note{margin-top:0;flex:1}
+.projector .pair-names{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.projector .pair-amp{color:#c4b5fd}
+.related-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.related-3{grid-template-columns:1fr}}
+
+/* Data tables in articles */
+.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+table.data{width:100%;border-collapse:collapse;font-size:.96rem;min-width:560px}
+table.data th,table.data td{text-align:left;padding:12px 16px;vertical-align:top}
+table.data thead th{background:var(--violet-soft);color:var(--violet);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+table.data tbody tr+tr{border-top:1px solid var(--line)}
+table.data td:first-child{font-weight:700;white-space:nowrap}
+
+@media print{
+  .pair-card{box-shadow:none;animation:none;break-inside:avoid}
+  .group-card.pair-card.solo{background:#fff}
+}
+
+.history-row .btn{flex:none}
