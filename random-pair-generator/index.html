@@ -66,7 +66,7 @@
       </div>
 
       <label class="field" id="odd-label">If the class size is odd…</label>
-      <div class="radio-row" role="radiogroup" aria-labelledby="odd-label">
+      <div class="radio-row" role="radiogroup" aria-labeledby="odd-label">
         <label><input type="radio" name="odd" value="trio" checked> One trio</label>
         <label><input type="radio" name="odd" value="solo"> One solo</label>
       </div>
@@ -114,7 +114,7 @@
     </div>
   </div>
 
-  <section class="block faq-section" aria-labelledby="guide-heading">
+  <section class="block faq-section" aria-labeledby="guide-heading">
     <div class="wrap article">
       <h2 id="guide-heading">How to pair up your class</h2>
       <ol>
@@ -131,7 +131,7 @@
       </div>
 
       <h2>How the pairing works — and why it is fair</h2>
-      <p>When you press Generate, the tool shuffles your whole class list using your browser's built-in cryptographic random number generator — the same source of randomness used for security features — then pairs neighbours in the shuffled list: first with second, third with fourth, and so on. With an odd class size, the first three shuffled names form the trio, or the first name works solo, depending on your setting. Because the shuffle is uniform, every student is equally likely to land next to any other student, and every student appears exactly once.</p>
+      <p>When you press Generate, the tool shuffles your whole class list using your browser's built-in cryptographic random number generator — the same source of randomness used for security features — then pairs neighbors in the shuffled list: first with second, third with fourth, and so on. With an odd class size, the first three shuffled names form the trio, or the first name works solo, depending on your setting. Because the shuffle is uniform, every student is equally likely to land next to any other student, and every student appears exactly once.</p>
       <p>Keep-apart rules and no-repeat history add constraints, so the tool does more work: it tries many shuffles, keeps the best one, and then repairs it by swapping students between pairs whenever a swap fixes a broken rule. Keep-apart rules always win over repeat-avoidance. Those constraints do change the odds on purpose — two students you keep apart can never be partners, and yesterday's partners are unlikely to meet again — but among all the pairings that respect your rules, the result is still chosen at random, not by any pattern students could predict or game.</p>
       <p>One honest limit: a class of 24 gives each student 23 possible partners, so after enough rounds repeats become unavoidable no matter how clever the search is. In practice a typical class gets around a dozen all-new-partner rounds before the first repeat slips in. When that happens the tool tells you exactly which partnership repeated, rather than pretending — and Reset history starts the cycle fresh, which suits a new term or a new seating plan.</p>
 
@@ -144,7 +144,7 @@
             <tr><td>Think-pair-share</td><td>Think alone, discuss with your partner, then share with the class.</td><td>3–5 min</td><td>Checking understanding before writing</td></tr>
             <tr><td>Reading buddies</td><td>Partners take turns reading a paragraph aloud and asking one question.</td><td>10–15 min</td><td>Fluency and comprehension</td></tr>
             <tr><td>Peer feedback</td><td>Swap work; each partner names one strength and one next step.</td><td>8–10 min</td><td>Drafts, code, lab reports</td></tr>
-            <tr><td>Explain the method</td><td>One solves aloud while the partner only asks questions, then swap.</td><td>5–8 min</td><td>Maths and science problem-solving</td></tr>
+            <tr><td>Explain the method</td><td>One solves aloud while the partner only asks questions, then swap.</td><td>5–8 min</td><td>Math and science problem-solving</td></tr>
             <tr><td>Conversation practice</td><td>Timed dialogue on a prompt card, partners switch roles halfway.</td><td>4–6 min</td><td>Languages and speaking confidence</td></tr>
             <tr><td>Flashcard check</td><td>One quizzes from the deck, the other answers; score together.</td><td>5 min</td><td>Vocabulary and revision</td></tr>
             <tr><td>Story retell</td><td>Partner A retells the text, partner B adds anything missed.</td><td>4–6 min</td><td>Listening and sequencing</td></tr>
@@ -152,7 +152,7 @@
           </tbody>
         </table>
       </div>
-      <p>Rotating partners with the no-repeat history is what makes these formats pay off over a term: students practise explaining, listening and disagreeing politely with many classmates, not just their friends.</p>
+      <p>Rotating partners with the no-repeat history is what makes these formats pay off over a term: students practice explaining, listening and disagreeing politely with many classmates, not just their friends.</p>
 
       <h2>Common mistakes and teacher tips</h2>
       <ul>
@@ -169,7 +169,7 @@
         <details><summary>What happens if my class has an odd number of students?</summary><p>You choose: “One trio” creates a single group of three alongside the pairs, and “One solo” leaves one student to work independently or with you. Either way every student is included exactly once — 27 students become 12 pairs plus a trio, or 13 pairs plus a solo.</p></details>
         <details><summary>How does “avoid repeat partners” work?</summary><p>Each set of pairs you generate is saved as a round in this browser's localStorage. Next time, the generator searches for a pairing where nobody is with a previous partner, respecting keep-apart rules first. A typical class gets around a dozen all-new rounds before repeats become hard to avoid; if one slips in, the tool names it. Press Reset history to start fresh.</p></details>
         <details><summary>Can I stop two students being paired together?</summary><p>Yes — add them to “Keep apart”, one pair per line like “Ben, Hugo”. The generator keeps searching until they are in different pairs (or different sides of a trio). The rules are saved and shared with the <a href="/random-group-generator/">group generator</a>.</p></details>
-        <details><summary>Is the pairing really random and fair?</summary><p>Yes. Your list is shuffled with your browser's cryptographic random number generator and neighbours are paired, so every student has the same chance of partnering any classmate. Keep-apart and no-repeat rules deliberately rule out some pairings, but the choice among the allowed pairings is still random.</p></details>
+        <details><summary>Is the pairing really random and fair?</summary><p>Yes. Your list is shuffled with your browser's cryptographic random number generator and neighbors are paired, so every student has the same chance of partnering any classmate. Keep-apart and no-repeat rules deliberately rule out some pairings, but the choice among the allowed pairings is still random.</p></details>
         <details><summary>Are student names or partner history uploaded?</summary><p>No. The class list, keep-apart pairs and partner history are stored only in your browser's localStorage, shared between the tools on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
         <details><summary>Can I show pairs on the projector or print them?</summary><p>Yes — Projector mode shows pairs in full-screen large type students can read from the back of the room, and you can shuffle again without leaving it. Print gives a clean sheet with no menus, and Copy pastes the pairs into slides or your planner as plain text.</p></details>
       </div>
@@ -177,7 +177,7 @@
     </div>
   </section>
 
-  <section class="block alt related-section" aria-labelledby="related-heading">
+  <section class="block alt related-section" aria-labeledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">More tools using your saved class list</h2>
       <div class="related related-3">
@@ -237,7 +237,7 @@
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
           <li><a href="/terms/">Terms of Use</a></li>
         </ul>
       </div>
