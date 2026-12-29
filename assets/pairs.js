@@ -180,6 +180,31 @@
     CT.copyText(text, statusEl, "Pairs copied — paste them into your slides, planner or register.");
   });
 
+
+  document.getElementById("csv-btn").addEventListener("click", function () {
+    if (!lastPairs) { setStatus("Generate pairs first, then download them.", "warn"); return; }
+    function cell(value) {
+      return '"' + String(value).replace(/"/g, '""') + '"';
+    }
+    var pairNumber = 0;
+    var rows = [["Group", "Student 1", "Student 2", "Student 3"]];
+    lastPairs.forEach(function (group) {
+      if (group.length === 2) pairNumber++;
+      rows.push([labelFor(group, pairNumber), group[0] || "", group[1] || "", group[2] || ""]);
+    });
+    var csv = rows.map(function (row) { return row.map(cell).join(","); }).join("\r\n") + "\r\n";
+    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "class-pairs.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setStatus("Pairs downloaded as class-pairs.csv — open it in Excel, Google Sheets or your register.", "ok");
+  });
+
   document.getElementById("print-btn").addEventListener("click", function () {
     if (!lastPairs) { setStatus("Generate pairs first, then print them.", "warn"); return; }
     window.print();
