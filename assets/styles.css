@@ -342,3 +342,19 @@ table.data td:first-child{font-weight:700;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
   .timer-ring-progress,.timer-bar-fill{transition:none}
 }
+
+/* Teams */
+.team-card{border-top-width:7px}
+.team-card h3 .team-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:-1px}
+.team-card ol{list-style:none;padding-left:0}
+.team-card li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.team-role{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.team-card li.captain-row .team-role{color:var(--violet)}
+.projector .team-role{font-size:.85rem;color:#c4b5fd}
+@media print{.team-card{box-shadow:none;animation:none;break-inside:avoid}}
+
+.team-summary{font-weight:700;color:var(--muted);margin:0 0 14px}
+.team-card li.captain-row{font-weight:800}
+.more-options{margin-top:20px;border:1.5px solid var(--line);border-radius:14px;padding:4px 16px 16px}
+.more-options summary{cursor:pointer;font-weight:800;padding:12px 2px;min-height:44px;display:flex;align-items:center}
+.more-options summary:focus-visible{outline:3px solid var(--violet-soft);outline-offset:2px}

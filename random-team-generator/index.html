@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Team Generator — Captains, Roles &amp; Balanced Teams</title>
+<meta name="description" content="Free random team generator for teachers: pick captains, draft balanced teams by skill, keep students apart, then copy, print or project.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/random-team-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Random Team Generator for the Classroom">
+<meta property="og:description" content="Fair classroom teams with captains, roles, skill balancing and keep-apart rules. Your class list never leaves your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/random-team-generator/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Random Team Generator for the Classroom">
+<meta name="twitter:description" content="Split your class into teams with captains and roles — balanced by skill, keep-apart respected, projector-ready.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Random Team Generator","item":"https://class.devtechlabs.xyz/random-team-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the team generator</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/random-team-generator/" aria-current="page">Teams</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/">Timer</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Random Team Generator</p>
+    <h1>Random Team Generator for the Classroom</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> Paste your saved class list, choose how many teams you need, and this generator drafts fair teams in seconds — one captain per team, roles like recorder and presenter assigned, keep-apart students separated, optional skill balancing, and names stay in your browser, never uploaded.</p></div>
+    <p class="lede">Split your class into teams for review games, PE, projects and competitions — without the “not fair” debate. Captains are picked first, everyone else is drafted snake-style, and each team gets a name, a color and clear roles.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> your class list, captains, skill tags and teammate history are saved only in this browser and shared with the <a href="/random-group-generator/">group generator</a>, <a href="/random-pair-generator/">pair generator</a> and <a href="/random-name-picker/">name picker</a>. Names are never uploaded — there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Your class &amp; settings</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="9" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <label class="field" id="mode-label">How should teams be sized?</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="mode" value="count" checked> Number of teams</label>
+        <label><input type="radio" name="mode" value="size"> Students per team</label>
+      </div>
+
+      <label class="field" for="team-value">Teams / students per team</label>
+      <input type="number" id="team-value" value="4" min="1" max="60" inputmode="numeric">
+
+      <label class="field" id="options-label">Team options</label>
+      <div class="check-row" role="group" aria-labelledby="options-label">
+        <label><input type="checkbox" id="captains-on" checked> Pick captains first</label>
+        <label><input type="checkbox" id="roles-on" checked> Assign team roles</label>
+        <label><input type="checkbox" id="balance-on" checked> Balance by skill level</label>
+        <label><input type="checkbox" id="avoid-repeats" checked> Avoid repeat teammates</label>
+      </div>
+      <div class="history-row">
+        <p class="saved-note" id="history-note" aria-live="polite"></p>
+        <button type="button" class="btn btn-ghost btn-small" id="reset-history-btn">Reset history</button>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label class="field" for="draft">Draft style</label>
+          <select id="draft">
+            <option value="snake" selected>Snake draft (fairest)</option>
+            <option value="roundrobin">Round-robin draft</option>
+            <option value="random">Random deal</option>
+          </select>
+        </div>
+        <div>
+          <label class="field" for="name-style">Team names</label>
+          <select id="name-style">
+            <option value="colors" selected>Colors (Red, Blue…)</option>
+            <option value="animals">Animals (Lions, Eagles…)</option>
+            <option value="numbers">Numbers (Team 1, 2…)</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="more-options">
+        <summary>More options: captains, skill levels, keep together / apart</summary>
+      <label class="field" for="captains">Captains (optional, one name per line)</label>
+      <textarea id="captains" rows="2" placeholder="Ava&#10;Dev" autocomplete="off" spellcheck="false" style="min-height:64px"></textarea>
+      <p class="hint" style="margin-top:8px">Leave blank and captains are picked at random — or, with skill tags below, your strongest students captain each team. Name fewer captains than teams and the rest are filled in for you.</p>
+
+      <label class="field" for="skills">Skill levels (optional, one per line)</label>
+      <textarea id="skills" rows="3" placeholder="Ava: 5&#10;Ben: 3&#10;Chloe: 4" autocomplete="off" spellcheck="false" style="min-height:84px"></textarea>
+      <p class="hint" style="margin-top:8px">Tag students 1–5 for this activity and the draft spreads the totals evenly across teams. Untagged students count as 0, so tag the whole class for the fairest split. Tags are saved only in this browser.</p>
+
+      <label class="field" for="keep-together">Keep together (optional, one pair per line)</label>
+      <textarea id="keep-together" rows="2" placeholder="Maya, Priya" autocomplete="off" spellcheck="false" style="min-height:64px"></textarea>
+      <p class="hint" style="margin-top:8px">For a new student and their buddy, or siblings who travel together — these pairs land on the same team. Saved only in this browser.</p>
+
+      <label class="field" for="keep-apart">Keep apart (optional, one pair per line)</label>
+      <textarea id="keep-apart" rows="3" placeholder="Ben, Hugo&#10;Isla, Rosa" autocomplete="off" spellcheck="false" style="min-height:84px"></textarea>
+      <p class="saved-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+        Keep-apart pairs are saved in this browser too, shared with the group and pair generators.
+      </p>
+      </details>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Generate teams</button>
+        <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle again</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="results-head">
+        <h2>Your teams</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-ghost btn-small" id="csv-btn">Download CSV</button>
+          <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print</button>
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/><path d="M3 21c1-3.4 2.8-5 5-5s4 1.6 5 5M11 21c1-3.4 2.8-5 5-5s4 1.6 5 5"/></svg>
+        <p><strong>No teams yet.</strong><br>Add your class list and press <em>Generate teams</em>. Captains are picked first, then everyone is drafted into balanced teams with roles.</p>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to split your class into teams</h2>
+      <ol>
+        <li><strong>Paste your class list</strong>, one name per line. It is the same saved list the <a href="/random-group-generator/">group generator</a>, <a href="/random-pair-generator/">pair generator</a>, <a href="/seating-chart-generator/">seating chart</a> and <a href="/random-name-picker/">name picker</a> use — set it up once and it is ready in every tool. New here? Load the sample class to see how it works.</li>
+        <li><strong>Choose the split.</strong> “Number of teams” suits a game with a fixed number of sides (2 for a match, 4–6 for a review game); “Students per team” suits stations or equipment limits. Either way team sizes never differ by more than one student.</li>
+        <li><strong>Set captains, roles and balance.</strong> Leave “Pick captains first” and “Assign team roles” on for the full team treatment, add skill tags if the activity needs even sides, and add keep-apart or keep-together pairs under More options.</li>
+        <li><strong>Generate, then share.</strong> Project the teams in big type so students can find their color and captain fast, copy them into your slides, download a CSV with one row per student and role, or print a clean sheet for the gym wall. Shuffle again for a fresh draft.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: review game with 30 students</h3>
+        <p>Ms Rahman is running a quiz review game and wants 5 teams. Her class list of 30 is already saved. She leaves “Number of teams” on 5, captains and roles on, and presses Generate.</p>
+        <p>30 ÷ 5 = <strong>5 teams of exactly 6</strong> — Red, Blue, Green, Gold and Purple — each with one captain, a recorder to write answers, a presenter to speak for the team, a timekeeper, a materials manager and a checker. She projects the teams, students move to their color, and starts a <a href="/classroom-timer/">classroom timer</a> for each question round. Because teammate history remembers this round, next week's game drafts teams with as few repeat teammates as the numbers allow.</p>
+      </div>
+
+      <h2>Team generator with captains: how the draft works</h2>
+      <p>Teams feel different from groups because someone leads them. With “Pick captains first” on, the generator chooses one captain per team before anyone else is placed — at random, from your own captain list if you typed one, or your highest skill-tagged students when balancing is on. Teacher-chosen captains never move during the repair swaps that enforce keep-apart rules, and every team always keeps exactly one captain.</p>
+      <p>Everyone else is then drafted. The default <strong>snake draft</strong> deals in the order Team 1, 2, 3, 4, then reverses — 4, 3, 2, 1 — so the team that picked last in one round picks first in the next. That reversal is what stops the first team quietly collecting all the strongest players when the draft order follows skill level. <strong>Round-robin</strong> keeps the same order every round, which is simpler to explain but gives Team 1 a small edge when skills are tagged. <strong>Random deal</strong> shuffles the picking order each round for maximum unpredictability.</p>
+      <p>Roles are assigned in draft order after the captain: recorder, presenter, timekeeper, materials manager, checker, encourager and so on. Roles matter more than they look — a named recorder writes, a named presenter speaks, and nobody can hide. Rotate by reshuffling next lesson; the teammate history means roles and teammates both change over a term.</p>
+
+      <h2>Keep students apart — or together — on teams</h2>
+      <p>Add keep-apart pairs one per line, like “Ben, Hugo”, spelled exactly as in your class list. The generator searches many drafts and then repairs the best one with swaps until every keep-apart pair is on different teams — teacher-chosen captains stay fixed while everyone else can move. These are the same saved rules the group and pair generators use, so behavior-based separations set once carry across every tool.</p>
+      <p>The mirror rule is <strong>keep together</strong>: pairs who should land on the same team, such as a new student and their buddy. Add them the same way, one pair per line, and the draft treats them as a unit wherever the team sizes allow.</p>
+      <p>Keep-apart always wins over the softer goals: if a perfect skill balance and a separation conflict, the separation holds and the tool reports the skill spread it achieved. If your rules are mathematically impossible — for example, five students who must all be apart but only four teams — the tool shows the closest draft it found and names the pairs it could not separate, rather than pretending. Add a team or relax a rule and generate again.</p>
+
+      <h2>Random team generator for PE and sports teams</h2>
+      <p>PE is where team-picking usually goes wrong: captains picking in front of everyone leaves the same students chosen last. Here the draft happens on screen, all at once, and the randomness is public — project it, or print the sheet and read the colors out. Two teams for a match, four for a tournament rotation, color names that match your bibs or cones.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Use</th><th scope="col">Suggested split</th><th scope="col">Settings that help</th></tr></thead>
+          <tbody>
+            <tr><td>PE match (soccer, basketball)</td><td>2 teams</td><td>Skill tags + snake draft for even sides; color names to match bibs</td></tr>
+            <tr><td>PE tournament / stations</td><td>4 teams</td><td>Captains on; keep-apart for flashpoints; print for the gym wall</td></tr>
+            <tr><td>Review / quiz game</td><td>4–6 teams of 5–7</td><td>Roles on (recorder + presenter); projector mode; timer per round</td></tr>
+            <tr><td>Science / design project</td><td>Teams of 4–5</td><td>Roles on; skill tags for mixed-ability teams; CSV for your planner</td></tr>
+            <tr><td>Debate or drama</td><td>2–4 teams</td><td>Named captains you choose; presenter role for speakers</td></tr>
+            <tr><td>House / homeroom competitions</td><td>By house count</td><td>Animal or color names; no-repeat history across events</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One honest note for PE: skill tags are your judgment, stored only in your browser and never shown on the projector or printout — students see teams and roles, not levels. Tag for the activity (a strong runner is not automatically a strong goalkeeper) and re-tag when the sport changes.</p>
+
+      <h2>Balanced teams by skill level</h2>
+      <p>Tag each student 1–5 for the activity, one per line like “Ava: 5”. With “Balance by skill level” on, the draft order follows those levels from strongest to weakest, captains come from the top of the list, and the snake order spreads the strength evenly. The status line reports the spread — how far apart the highest and lowest team skill totals are — so you can see the balance, not just trust it.</p>
+      <p>A small example shows why the snake matters. Ten students tagged 5, 5, 4, 4, 3, 3, 2, 2, 1, 1 drafted into two teams: the two 5s captain each side, then the snake order (B, A, A, B, B, A, A, B) deals the rest so Team A totals 5+4+3+2+1 = 15 and Team B totals 5+4+3+2+1 = 15 — dead even. Dealt round-robin instead, the same list gives 5+4+3+2+1 against 5+4+3+2+1 only when levels pair up neatly; with a run of strong players at the top, round-robin hands Team 1 the extra star every round, while the snake reversal cancels that edge by design.</p>
+      <p>Untagged students count as 0 in the totals, so a half-tagged list balances only the students you tagged. Tag the whole class — it takes a minute once, the tags are saved in your browser, and you can adjust them whenever the activity changes.</p>
+
+      <h2>Groups vs pairs vs teams: which tool?</h2>
+      <p>All three tools share your saved class list and keep-apart rules; they differ in what the grouping is for.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">What makes it different</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/random-pair-generator/">Random Pair Generator</a></td><td>Think-pair-share, reading buddies, peer feedback</td><td>Partners of two; odd classes get a trio or solo; partners do not repeat across rounds</td></tr>
+            <tr><td><a href="/random-group-generator/">Random Group Generator</a></td><td>Table work, stations, discussion groups</td><td>Balanced groups by size or count, no leader, no roles — everyone equal</td></tr>
+            <tr><td>Random Team Generator (this page)</td><td>Games, PE, competitions, projects with jobs to do</td><td>Captains picked first, snake draft, team names and colors, assigned roles, skill balancing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Rule of thumb: if the activity has a score, a side or a job list, use teams. If everyone just needs to talk and work, groups are faster. If everyone needs exactly one partner, use pairs.</p>
+
+      <h2>Common mistakes and teacher tips</h2>
+      <ul>
+        <li><strong>Two students with the same first name.</strong> Add an initial (“Ava M”, “Ava S”) — identical lines are treated as duplicates and removed, in the class list, captains and skill tags alike.</li>
+        <li><strong>Skill-tagging only the stars.</strong> Untagged students count as 0, so tag everyone or the balance only reflects the students you remembered.</li>
+        <li><strong>More captains than teams.</strong> Extra named captains are simply drafted as regular players. Name exactly one captain per team, or fewer and let the tool top up.</li>
+        <li><strong>Shuffling until you like the result.</strong> Every generated set is saved to teammate history, so repeated reshuffles burn through fresh teammate combinations faster. Generate once, in front of the class.</li>
+        <li><strong>Expecting zero repeat teammates.</strong> Teams are big, so repeats arrive sooner than with pairs: with 30 students in 5 teams of 6, every new team of 6 must contain at least two students from the same old team, so at least 5 repeat pairings are mathematically forced in round two. The generator minimizes repeats and reports the count it could not avoid; reset history each term.</li>
+        <li><strong>Using surnames.</strong> First names or initials are plenty, and they are easier to read on the projector.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How do I split my class into teams?</summary><p>Paste your class list once (it is saved in your browser and shared with the other tools), choose the number of teams or the team size, and press Generate teams. A class of 30 into 5 teams gives five teams of 6; sizes never differ by more than one student. Project, copy, print or download the result as CSV.</p></details>
+        <details><summary>How does the team generator with captains work?</summary><p>One captain per team is picked first — at random, from your own captain list, or from your highest skill-tagged students when balancing is on. Everyone else is then drafted, snake-style by default: the picking order reverses each round so no team keeps the first-pick advantage. Teacher-chosen captains stay fixed while keep-apart rules are repaired around them.</p></details>
+        <details><summary>Can I keep certain students on different teams?</summary><p>Yes — add keep-apart pairs one per line, like “Ben, Hugo”. The generator searches drafts and repairs with swaps until they are separated, and the rules are saved and shared with the <a href="/random-group-generator/">group generator</a> and <a href="/random-pair-generator/">pair generator</a>. If separation is impossible, the tool names the pairs it could not split.</p></details>
+        <details><summary>How do balanced teams by skill level work?</summary><p>Tag students 1–5, one per line like “Ava: 5”, and leave “Balance by skill level” on. The draft follows skill order with a snake pattern so team totals come out even, and the status line reports the spread between the highest and lowest totals. Tags stay in your browser and never appear on the projector, printout or CSV.</p></details>
+        <details><summary>Will teammates repeat from round to round?</summary><p>They are minimized, and the count is reported honestly. Each set of teams is saved to teammate history in your browser, and new drafts search for the split with the fewest previous-teammate pairings, respecting keep-apart rules first. Zero is not always possible — 30 students in 5 teams of 6 forces at least 5 repeat pairings in the second round, because every new team must reuse an old pairing — so the tool finds the minimum it can and tells you the number. Reset history starts fresh.</p></details>
+        <details><summary>Are student names, captains or skill tags uploaded?</summary><p>No. The class list, keep-apart pairs, captains, skill tags and teammate history are stored only in your browser's localStorage, shared between the tools on this site. Nothing is sent to a server and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>What is the difference between teams, groups and pairs?</summary><p>Teams have captains, names, colors and roles — built for games, PE and projects. <a href="/random-group-generator/">Groups</a> are leaderless balanced sets for table work and stations. <a href="/random-pair-generator/">Pairs</a> give everyone one partner for discussion and peer work. All three use the same saved class list.</p></details>
+      </div>
+      <p class="updated">Last updated 30 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>No captains or score? Split the same class into balanced, leaderless groups by size or count.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon" style="background:#fde7f1;color:#be185d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="9" r="3.4"/><circle cx="15.5" cy="9" r="3.4"/><path d="M3 20c1.2-3 3.2-4.4 5.5-4.4S12.8 17 14 20M13 15.8c2.4-.4 4.9 1 6.2 4.2"/></svg></div>
+          <h3>Random Pair Generator</h3>
+          <p>Partner work in seconds: odd numbers become a trio or solo, and partners do not repeat.</p>
+          <a class="go" href="/random-pair-generator/">Make pairs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <h3>Classroom Timer</h3>
+          <p>Time each round of the game with a big visual countdown everyone can see.</p>
+          <a class="go" href="/classroom-timer/">Start the timer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+<section><h2>Reference</h2><p>Teams work best when every student has a real part to play; the <a href="https://udlguidelines.cast.org/" rel="noopener">CAST Universal Design for Learning guidelines</a> cover designing participation options so all learners can contribute.</p></section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: class teams">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <h2>Your teams</h2>
+  <div id="projector-body"></div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-shuffle">Shuffle again</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/random-team-generator/">Random Team Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/teams.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
