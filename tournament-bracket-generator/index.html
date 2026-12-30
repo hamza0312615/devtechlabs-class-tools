@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tournament Bracket Generator — Single Elimination &amp; Round Robin</title>
+<meta name="description" content="Free tournament bracket generator for teachers: single elimination with fair byes and seeding, or round robin. Click winners to advance, print or project.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/tournament-bracket-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Tournament Bracket Generator for the Classroom">
+<meta property="og:description" content="Build a fair single-elimination bracket with byes and seeding, or a round robin schedule. Click winners to advance them — names stay in your browser.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/tournament-bracket-generator/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Tournament Bracket Generator for the Classroom">
+<meta name="twitter:description" content="Single-elimination brackets with byes and seeding, or round robin — printable, projector-ready, and your class list is never uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Tournament Bracket Generator","item":"https://class.devtechlabs.xyz/tournament-bracket-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the bracket generator</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true">
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/random-team-generator/">Teams</a>
+      <a href="/tournament-bracket-generator/" aria-current="page">Bracket</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/">Timer</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Tournament Bracket Generator</p>
+    <h1>Tournament Bracket Generator for the Classroom</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> Enter your players or teams — or reuse your saved class list — and this generator builds a fair single-elimination bracket in seconds, with byes handled correctly when your numbers are not a power of two. Shuffle the draw or seed entrants in listed order, click each winner to advance them to the next round, then print or project the bracket. A round robin mode is included for when everyone should play everyone. Names stay in your browser, never uploaded.</p></div>
+    <p class="lede">Spelling bees, quiz bowls, PE tournaments, debate rounds, reading challenges — if it has a winner, it needs a bracket. No more drawing boxes on the whiteboard and arguing about who got the easy path: the draw is public, the byes are fair, and the bracket updates itself as matches finish.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> entrants come from your shared saved class list — the same one the <a href="/random-team-generator/">team generator</a>, <a href="/random-group-generator/">group generator</a> and <a href="/random-pair-generator/">pair generator</a> use — stored only in this browser. Names are never uploaded; there are no accounts.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Players or teams</h2>
+      <p class="hint">This is your shared saved list. Edit it here and every tool updates. Running a team tournament? Make the teams first, then type the team names here.</p>
+
+      <label class="field" for="names">Class list (one name per line)</label>
+      <textarea id="names" rows="9" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="name-count" id="name-count" aria-live="polite"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="sample-btn">Load a sample class</button>
+        <button type="button" class="btn btn-ghost btn-small" id="clear-btn">Clear saved list</button>
+      </div>
+
+      <label class="field" id="format-label">Tournament format</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="format-label">
+        <label><input type="radio" name="format" value="single" checked> Single elimination</label>
+        <label><input type="radio" name="format" value="roundrobin"> Round robin</label>
+      </div>
+
+      <label class="field" id="seeding-label">Draw order</label>
+      <div class="radio-row" role="radiogroup" aria-labelledby="seeding-label">
+        <label><input type="radio" name="seeding" value="shuffle" checked> Shuffle entrants</label>
+        <label><input type="radio" name="seeding" value="seeded"> Listed order is the seeding</label>
+      </div>
+      <p class="hint" style="margin-top:10px">Shuffled: everyone has the same chance of a bye and an easy first match. Seeded: line 1 is seed 1, line 2 is seed 2 — top seeds get the byes and cannot meet until the later rounds.</p>
+
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <button type="button" class="btn btn-primary" id="generate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5h6M4 12h6M4 19h6M10 5v7h5M10 19v-7M15 12h5"/></svg>
+          Generate bracket</button>
+        <button type="button" class="btn btn-ghost" id="shuffle-btn">Shuffle again</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <div class="results-head">
+        <h2>Your bracket</h2>
+        <div class="spacer">
+          <button type="button" class="btn btn-ghost btn-small" id="reset-winners-btn">Reset winners</button>
+          <button type="button" class="btn btn-ghost btn-small" id="copy-btn">Copy</button>
+          <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print</button>
+          <button type="button" class="btn btn-teal btn-small" id="projector-btn">Projector mode</button>
+        </div>
+      </div>
+      <p class="print-title">Tournament bracket</p>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h6M4 12h6M4 19h6M10 5v7h5M10 19v-7M15 12h5"/></svg>
+        <p><strong>No bracket yet.</strong><br>Add your players or teams and press <em>Generate bracket</em>. Byes, seeding and every round are worked out for you — then click each winner to advance them.</p>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to run a classroom tournament</h2>
+      <ol>
+        <li><strong>Enter the entrants</strong>, one per line. If your class list is already saved, it is sitting in the box ready — the same list the <a href="/random-group-generator/">group generator</a>, <a href="/random-pair-generator/">pair generator</a>, <a href="/random-team-generator/">team generator</a> and <a href="/random-name-picker/">name picker</a> share. For a team tournament, generate balanced teams first and type the team names (Red, Blue, Green…) as the entrants.</li>
+        <li><strong>Pick the format.</strong> Single elimination when time is short and you need one champion: lose once and you are out. Round robin when everyone should play everyone — fairer, but many more matches.</li>
+        <li><strong>Choose the draw.</strong> Shuffle for a completely open draw, or list entrants strongest-first and choose “Listed order is the seeding” so the favourites are spread out and meet late.</li>
+        <li><strong>Play and click.</strong> Project the bracket, play each match — a <a href="/classroom-timer/">classroom timer</a> keeps matches to length — and click the winner's name. They advance automatically, all the way to the champion banner. Click a winner again to undo a misclick, or reset winners to replay the same draw.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: spelling bee with 12 entrants</h3>
+        <p>Twelve students enter the class spelling bee. Twelve is not a power of two, so the generator builds the next bracket size up: a <strong>16-slot bracket</strong>. That leaves 16 − 12 = <strong>4 byes</strong> — four entrants skip the first round and start in the quarterfinals.</p>
+        <p>With a shuffled draw, the four byes fall to four students at random; the other eight play four first-round matches (8 vs 9, 5 vs 12, 7 vs 10, 6 vs 11 in seed numbers). The four winners join the four bye students in the quarterfinals, then semifinals, then the final: <strong>4 rounds and 11 matches</strong> in total — always entrants minus one, because every match eliminates exactly one student and eleven must be eliminated to leave a champion.</p>
+      </div>
+
+      <h2>Byes explained: when entrants are not a power of two</h2>
+      <p>A clean bracket needs 4, 8, 16 or 32 entrants — a power of two — so every round halves exactly. Real classes rarely cooperate. The standard fix is the <strong>bye</strong>: round the bracket up to the next power of two and let the spare slots be walkovers. An entrant drawn against a bye slot advances without playing.</p>
+      <p>Who gets the byes is where fairness lives. In a shuffled draw they are random, like everything else. In a seeded draw they go to the top seeds — seed 1 first, then seed 2, and so on — which is the reward for being top seed, and it keeps the strongest entrants fresh for the rounds that matter. Either way, this generator places byes by the standard seeding pattern, never two byes in the same match and never a bye for a low seed while a top seed plays.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Entrants</th><th scope="col">Bracket size</th><th scope="col">Byes</th><th scope="col">Rounds</th><th scope="col">Matches to play</th></tr></thead>
+          <tbody>
+            <tr><td>4</td><td>4</td><td>0</td><td>2</td><td>3</td></tr>
+            <tr><td>6</td><td>8</td><td>2</td><td>3</td><td>5</td></tr>
+            <tr><td>8</td><td>8</td><td>0</td><td>3</td><td>7</td></tr>
+            <tr><td>12</td><td>16</td><td>4</td><td>4</td><td>11</td></tr>
+            <tr><td>16</td><td>16</td><td>0</td><td>4</td><td>15</td></tr>
+            <tr><td>24</td><td>32</td><td>8</td><td>5</td><td>23</td></tr>
+            <tr><td>30 (a full class)</td><td>32</td><td>2</td><td>5</td><td>29</td></tr>
+            <tr><td>32</td><td>32</td><td>0</td><td>5</td><td>31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Two honest notes. A bye is a real advantage — one fewer match to survive — so if byes feel unfair for your event, shuffle the draw in front of the class so everyone sees the luck is public. And with a full class of 30, single elimination still means 29 matches; if each match takes two minutes, that is an hour. For a one-lesson event, enter teams instead of students: 8 teams finish in 7 matches.</p>
+
+      <h2>Seeding: why seed 1 plays seed 16</h2>
+      <p>Seeding exists so the best entrants do not eliminate each other in round one. The standard pattern pairs the strongest with the weakest — in a 16 bracket: 1 vs 16, 8 vs 9, 4 vs 13, 5 vs 12, 2 vs 15, 7 vs 10, 3 vs 14, 6 vs 11. Look at the structure: seeds 1 and 2 sit in opposite halves, so they can only meet in the final; seeds 1–4 are in separate quarters, so they can only meet in the semifinals. If results go to form, every round gets closer.</p>
+      <p>To seed here, list entrants in strength order — last term's results, a quick qualifying quiz, your judgment — and choose “Listed order is the seeding”. The small number beside each name is their seed. Seeding is your call and stays in your browser; nothing about it is uploaded or shown anywhere except your own bracket.</p>
+      <p>Not sure who is strongest? Shuffle instead. A shuffled draw is still placed by the same pattern — the shuffle simply decides who receives which seed number, so byes and paths are random but the bracket shape stays correct.</p>
+
+      <h2>Round robin: everyone plays everyone</h2>
+      <p>Single elimination is fast but brutal: half the class is out after one match. <strong>Round robin</strong> is the opposite — every entrant plays every other entrant exactly once, and the standings table counts wins as you click them. With an odd number of entrants, one rests each round on a bye, rotating so everyone rests the same number of times.</p>
+      <p>The cost is matches. Round robin needs entrants × (entrants − 1) ÷ 2 matches: 6 teams need 15 matches over 5 rounds, 8 teams need 28 matches over 7 rounds, and 12 entrants need 66. That is why this mode caps at 24 entrants, and why it suits teams and short matches — five-minute quiz rounds, rock-paper-scissors, times-table duels — better than full games. The schedule uses the circle method, the same rotation leagues use, so no pairing repeats and nobody plays twice in one round.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Matches (8 entrants)</th><th scope="col">Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td>Single elimination</td><td>One champion, limited time, big fields</td><td>7</td><td>Half the field is out after one match; byes favour some entrants</td></tr>
+            <tr><td>Round robin</td><td>Fair rankings, everyone keeps playing, short matches</td><td>28</td><td>Match count grows fast — teams, not whole classes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A good compromise for a class event: round robin in small groups to rank everyone, then the group winners into a single-elimination bracket for the final. Make the groups with the <a href="/random-group-generator/">group generator</a>, play the group rounds here, then generate a fresh bracket with the winners.</p>
+
+      <h2>Classroom tournament ideas</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Event</th><th scope="col">Entrants</th><th scope="col">Suggested format</th></tr></thead>
+          <tbody>
+            <tr><td>Spelling bee / vocabulary duel</td><td>Whole class</td><td>Single elimination, shuffled; two words per match</td></tr>
+            <tr><td>Quiz bowl / review game</td><td>4–8 teams</td><td>Single elimination, seeded by last quiz; timer per match</td></tr>
+            <tr><td>PE tournament (small-sided games)</td><td>4–8 teams</td><td>Round robin if pitches allow, else single elimination</td></tr>
+            <tr><td>Debate / persuasive speaking</td><td>8–16 students</td><td>Single elimination, seeded so strong speakers meet late</td></tr>
+            <tr><td>Reading challenge / book battle</td><td>8–16 books or readers</td><td>Single elimination with class votes as the match</td></tr>
+            <tr><td>Times-table or mental-maths ladder</td><td>Whole class</td><td>Single elimination, 60-second matches</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Whatever the event, project the bracket. Students who can see their path — who they might meet next, how many wins to the final — stay invested even after they are out, especially if you give eliminated entrants a job: scorekeeper, question reader, match reporter.</p>
+
+      <h2>Common mistakes and teacher tips</h2>
+      <ul>
+        <li><strong>Two entrants with the same name.</strong> Add an initial (“Ava M”, “Ava S”) — identical lines are treated as duplicates and removed, so one of them would silently vanish from the draw.</li>
+        <li><strong>Whole class, long matches.</strong> Thirty students single-elimination is 29 matches. Either shorten matches, enter teams, or run the early rounds across several lessons — the bracket prints cleanly for the classroom wall.</li>
+        <li><strong>Reshuffling until you like the draw.</strong> Generate once, in front of the class. A public shuffle is a fair shuffle; the third quiet reshuffle is where trust goes.</li>
+        <li><strong>Forgetting the byes conversation.</strong> Tell the class before the draw that some entrants will skip round one and how they will be chosen — random or top seeds. Announced in advance, byes are a rule; discovered afterwards, they feel like favouritism.</li>
+        <li><strong>Round robin with too many entrants.</strong> Twelve entrants is 66 matches. If the schedule looks long, it is — switch to single elimination or split into groups.</li>
+        <li><strong>Using surnames.</strong> First names, initials or team names are plenty for a projector, and kinder if the printout stays on the wall.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How do byes work with 12 players?</summary><p>Twelve entrants go into the next bracket size up, 16 slots, leaving 4 byes. Four entrants advance straight to the quarterfinals while the other eight play four first-round matches. In a shuffled draw the byes are random; in a seeded draw they go to seeds 1–4. The tournament takes 4 rounds and 11 matches.</p></details>
+        <details><summary>Can I seed the bracket so the best players meet late?</summary><p>Yes. List entrants strongest-first and choose “Listed order is the seeding”. Seed 1 plays the weakest seed, seeds 1 and 2 are in opposite halves and can only meet in the final, and byes go to the top seeds. Choose “Shuffle entrants” instead for a completely open draw.</p></details>
+        <details><summary>How do I advance winners?</summary><p>Click the winner's name in any match and they move into the next round automatically, through to a champion banner after the final. Click the same name again to undo, change an earlier result and later rounds update themselves, or use Reset winners to replay the same draw.</p></details>
+        <details><summary>What is the difference between single elimination and round robin?</summary><p>Single elimination: lose once and you are out, so 8 entrants need only 7 matches and produce one champion. Round robin: everyone plays everyone once, so 8 entrants need 28 matches but the standings rank the whole field. Round robin here caps at 24 entrants because the match count grows so fast.</p></details>
+        <details><summary>Does it reuse my saved class list?</summary><p>Yes — entrants are your shared saved list, the same one used by the <a href="/random-team-generator/">team generator</a>, <a href="/random-group-generator/">group generator</a>, <a href="/random-pair-generator/">pair generator</a> and <a href="/random-name-picker/">name picker</a>. Edit the list here and every tool sees the change. For a team tournament, replace the names with team names.</p></details>
+        <details><summary>Are player or team names uploaded?</summary><p>No. The list is stored only in your browser's localStorage, the draw is calculated on your device, and there are no accounts. See the <a href="/privacy-policy/">privacy policy</a> for exactly what is stored and how to clear it.</p></details>
+        <details><summary>Can I print or project the bracket?</summary><p>Yes. Print produces a clean bracket sheet for the wall or your planner, projector mode shows it in large type for the class, and Copy gives you plain text for slides. Winners you have clicked are included in all three.</p></details>
+      </div>
+      <p class="updated">Last updated 30 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">More tools using your saved class list</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon" style="background:#e0f2fe;color:#0369a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg></div>
+          <h3>Random Team Generator</h3>
+          <p>Need teams before the tournament? Captains, a snake draft, colours and roles, balanced by skill.</p>
+          <a class="go" href="/random-team-generator/">Make teams <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Running group stages first? Split the class into balanced groups, then bracket the winners.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <h3>Classroom Timer</h3>
+          <p>Keep every match to length with a big visual countdown the whole class can see.</p>
+          <a class="go" href="/classroom-timer/">Start the timer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+<section><h2>Reference</h2><p>Tournaments work best when every student still has a part to play after elimination — scorekeeper, question reader, reporter. The <a href="https://udlguidelines.cast.org/" rel="noopener">CAST Universal Design for Learning guidelines</a> cover designing participation options so all learners can contribute.</p></section>
+</main>
+
+<div class="projector" id="projector" role="dialog" aria-modal="true" aria-label="Projector mode: tournament bracket">
+  <button type="button" class="btn btn-ghost btn-small close" data-close-projector>✕ Close</button>
+  <h2>Tournament bracket</h2>
+  <div id="projector-body"></div>
+  <div class="proj-actions">
+    <button type="button" class="btn btn-teal" id="projector-shuffle">Shuffle again</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free for classroom use — private tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/random-team-generator/">Random Team Generator</a></li>
+          <li><a href="/tournament-bracket-generator/">Tournament Bracket Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs · Muhammad Hamza</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/bracket.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
