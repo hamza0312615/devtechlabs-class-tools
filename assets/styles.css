@@ -293,3 +293,52 @@ table.data td:first-child{font-weight:700;white-space:nowrap}
 }
 
 .history-row .btn{flex:none}
+
+/* Classroom timer */
+.timer-shell{grid-template-columns:400px 1fr}
+.timer-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.timer-presets .btn[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.timer-stage{position:relative;background:linear-gradient(160deg,#1d0f42,#0b3532);color:#fff;
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:34px clamp(18px,4vw,44px) 38px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:560px}
+.timer-activity-display{font-size:clamp(1.3rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.01em;
+  margin:0 0 8px;max-width:100%;word-break:break-word}
+.timer-ring-wrap{position:relative;width:min(340px,82vw);aspect-ratio:1;display:grid;place-items:center}
+.timer-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke-width:15;stroke-linecap:round}
+.timer-ring-track{stroke:rgba(255,255,255,.16)}
+.timer-ring-progress{stroke:#2dd4bf;transition:stroke-dashoffset .12s linear,stroke .3s ease}
+.timer-stage[data-state="last-minute"] .timer-ring-progress{stroke:#fbbf24}
+.timer-stage[data-state="last-seconds"] .timer-ring-progress,
+.timer-stage[data-state="finished"] .timer-ring-progress{stroke:#fb7185}
+.timer-countdown{position:relative;margin:0;font-size:clamp(3.4rem,11vw,5.6rem);font-weight:800;
+  letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.timer-state{margin:10px 0 0;font-size:clamp(1rem,2.6vw,1.3rem);font-weight:700;min-height:1.5em}
+.timer-stage[data-state="last-minute"] .timer-state{color:#fde68a}
+.timer-stage[data-state="last-seconds"] .timer-state,
+.timer-stage[data-state="finished"] .timer-state{color:#fda4af}
+.timer-bar{width:min(520px,100%);height:16px;border-radius:999px;background:rgba(255,255,255,.16);
+  overflow:hidden;margin:22px auto 0}
+.timer-bar-fill{height:100%;width:100%;border-radius:999px;background:#2dd4bf;
+  transition:width .12s linear,background .3s ease}
+.timer-stage[data-state="last-minute"] .timer-bar-fill{background:#fbbf24}
+.timer-stage[data-state="last-seconds"] .timer-bar-fill,
+.timer-stage[data-state="finished"] .timer-bar-fill{background:#fb7185}
+.timer-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.timer-controls .btn{min-width:118px}
+.timer-announce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.timer-exit{position:absolute;top:16px;right:16px;z-index:2}
+.timer-stage:fullscreen{border-radius:0;min-height:100%}
+.timer-stage:fullscreen .timer-ring-wrap{width:min(56vh,82vw)}
+.timer-stage:fullscreen .timer-countdown{font-size:clamp(4.5rem,16vh,9rem)}
+.timer-stage:fullscreen .timer-activity-display{font-size:clamp(1.8rem,5vh,3rem)}
+.timer-stage.timer-fallback-full{position:fixed;inset:0;z-index:100;border-radius:0;overflow:auto}
+@media (max-width:900px){.timer-shell{grid-template-columns:1fr}.timer-stage{min-height:0}}
+@media (max-width:560px){
+  .timer-stage{padding:26px 16px 30px}
+  .timer-controls .btn{min-width:0;flex:1 1 42%}
+  .timer-presets .btn{flex:1 1 21%}
+}
+@media (prefers-reduced-motion:reduce){
+  .timer-ring-progress,.timer-bar-fill{transition:none}
+}

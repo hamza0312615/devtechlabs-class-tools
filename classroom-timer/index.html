@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Timer for Teachers — Visual Countdown for Projector</title>
+<meta name="description" content="Free classroom timer with big visual countdown, 1–30 minute presets, fullscreen projector mode and a gentle end sound. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/classroom-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Classroom Timer — Visual Countdown for the Projector">
+<meta property="og:description" content="Pick a preset, press Start, project it. Shrinking ring, traffic-light states and a gentle chime when time is up. Free, no accounts.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/classroom-timer/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Classroom Timer for Teachers">
+<meta name="twitter:description" content="Big visual countdown with presets, fullscreen projector mode and a gentle end sound. Your settings stay in your browser.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Classroom Timer","item":"https://class.devtechlabs.xyz/classroom-timer/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the classroom timer</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/" aria-current="page">Timer</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Classroom Timer</p>
+    <h1>Classroom Timer with a Visual Countdown</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> choose a preset from 1 to 30 minutes (or set your own time), name the activity, press Start and put it fullscreen on the projector. Students watch a big countdown and a shrinking ring, the display warns them in the last minute and last 10 seconds, and a gentle chime marks the end — free, no sign-up, nothing uploaded.</p></div>
+    <p class="lede">A visible countdown settles the “how long have we got?” question before it is asked. Use it for think-pair-share, tidy-up, silent writing, quizzes and transitions — anywhere the class works better when everyone can see time passing.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> this timer runs entirely in your browser. Your last duration and activity label are remembered only on this device, and nothing is uploaded — there are no accounts. It sits alongside the <a href="/random-pair-generator/">pair generator</a>, <a href="/random-group-generator/">group generator</a> and <a href="/random-name-picker/">name picker</a>.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell timer-shell">
+    <div class="panel">
+      <h2>Set the timer</h2>
+      <p class="hint">Pick a preset, or set an exact time. The timer remembers your last choice on this device.</p>
+
+      <label class="field" id="preset-label">Presets</label>
+      <div class="timer-presets" role="group" aria-labelledby="preset-label">
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="1" aria-pressed="false">1 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="2" aria-pressed="false">2 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="3" aria-pressed="false">3 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="5" aria-pressed="false">5 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="10" aria-pressed="false">10 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="15" aria-pressed="false">15 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="20" aria-pressed="false">20 min</button>
+        <button type="button" class="btn btn-ghost btn-small" data-preset-minutes="30" aria-pressed="false">30 min</button>
+      </div>
+
+      <label class="field" for="timer-custom-minutes">Custom time</label>
+      <div class="field-row">
+        <div>
+          <input type="number" id="timer-custom-minutes" min="0" max="1440" step="1" inputmode="numeric" placeholder="Minutes" aria-label="Custom minutes">
+        </div>
+        <div>
+          <input type="number" id="timer-custom-seconds" min="0" max="59" step="1" inputmode="numeric" placeholder="Seconds" aria-label="Custom seconds">
+        </div>
+      </div>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="timer-custom-apply">Set custom time</button>
+      </div>
+
+      <label class="field" for="timer-activity">Activity label (shown above the countdown)</label>
+      <input type="text" id="timer-activity" maxlength="80" placeholder="e.g. Think-pair-share" autocomplete="off">
+      <p class="hint" style="margin-top:8px">Naming the task on screen — “Silent writing”, “Tidy-up time” — helps younger pupils connect the countdown to what they should be doing.</p>
+
+      <label class="field" id="sound-label">End sound</label>
+      <div class="check-row" role="group" aria-labelledby="sound-label">
+        <label><input type="checkbox" id="timer-sound" checked> Play a gentle sound when time is up</label>
+      </div>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="timer-sound-test">Test the sound</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Keyboard: <strong>Space</strong> start/pause, <strong>R</strong> reset, <strong>F</strong> fullscreen (when you are not typing in a box).</p>
+      <p class="status" id="timer-status" aria-live="polite"></p>
+    </div>
+
+    <div class="timer-stage" id="timer-stage" data-state="plenty">
+      <button type="button" class="btn btn-ghost btn-small timer-exit" id="timer-exit-fallback" hidden>✕ Exit fullscreen</button>
+      <p class="timer-activity-display" id="timer-activity-display">Classroom timer</p>
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="timer-ring-track" cx="120" cy="120" r="104"></circle>
+          <circle class="timer-ring-progress" id="timer-ring-progress" cx="120" cy="120" r="104"></circle>
+        </svg>
+        <p class="timer-countdown" id="timer-countdown" role="timer" aria-label="Time remaining">5:00</p>
+      </div>
+      <p class="timer-state" id="timer-state">Ready when you are</p>
+      <div class="timer-bar" id="timer-bar" role="progressbar" aria-label="Share of time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div class="timer-bar-fill" id="timer-bar-fill"></div>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="btn btn-primary" id="timer-start-pause">Start</button>
+        <button type="button" class="btn btn-ghost" id="timer-add-minute">+1 minute</button>
+        <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+        <button type="button" class="btn btn-teal" id="timer-fullscreen">Fullscreen</button>
+      </div>
+      <p class="timer-announce" id="timer-announce" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to use the timer in class</h2>
+      <ol>
+        <li><strong>Choose the time before you give instructions.</strong> Tap a preset — 2 minutes suits think-pair-share, 5–10 minutes suits a writing burst — or set an exact custom time such as 4 minutes 30 seconds.</li>
+        <li><strong>Name the activity.</strong> Type “Reading buddies” or “Pack away” in the label box and it appears above the countdown, so the screen answers both “what are we doing?” and “how long is left?”.</li>
+        <li><strong>Go fullscreen, then start.</strong> Press Fullscreen (or the F key) so the countdown fills the projector or smartboard, then Start. The browser tab title also shows the remaining time, handy if you switch tabs to take the register.</li>
+        <li><strong>Adjust without restarting.</strong> Pause for an interruption, or press +1 minute when a good discussion deserves a little longer — the ring and bar grow to match, so students see the extra time rather than wondering if the rules changed.</li>
+        <li><strong>Finish cleanly.</strong> In the last minute the display turns amber and says “Last minute — start finishing up”; in the last 10 seconds it turns red. At zero, a gentle three-note chime sounds (you can mute or test it first) and the screen reads “Time's up”.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: a 2-minute think-pair-share</h3>
+        <p>Ms Rahman has just posed a question and paired the class with the <a href="/random-pair-generator/">random pair generator</a>. She types “Think-pair-share” as the activity label, taps the 2-minute preset, goes fullscreen and presses Start.</p>
+        <p>For the first minute the ring is green and full — partners talk freely. At 1:00 remaining the display turns amber with “Last minute — start finishing up”, so pairs wrap up their point instead of starting a new one. The final 10 seconds show red, the chime sounds at zero, and she moves straight to sharing answers. Nobody asked how long was left, because the answer was on the wall the whole time.</p>
+      </div>
+
+      <h2>Which preset for which job?</h2>
+      <p>Short, honest time limits work better than generous ones students learn to ignore. These starting points suit most classes; adjust by a minute either way once you see your group's pace.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Activity</th><th scope="col">Suggested time</th><th scope="col">Why it works</th></tr></thead>
+          <tbody>
+            <tr><td>Think-pair-share</td><td>2 min</td><td>Long enough for both partners to speak, short enough to stay on the question.</td></tr>
+            <tr><td>Quick recall / exit ticket</td><td>3 min</td><td>One idea, written fast — retrieval practice without a full task.</td></tr>
+            <tr><td>Tidy-up and transitions</td><td>2–3 min</td><td>Turns packing away into a visible challenge instead of a negotiation.</td></tr>
+            <tr><td>Silent writing burst</td><td>5–10 min</td><td>A ring that visibly shrinks keeps pens moving through the slow middle.</td></tr>
+            <tr><td>Reading buddies</td><td>10 min</td><td>Five minutes each way; pause at halfway to swap reader and listener.</td></tr>
+            <tr><td>Mini-quiz or spelling test</td><td>10–15 min</td><td>Everyone can pace themselves against the same clock — no surprise endings.</td></tr>
+            <tr><td>Group task checkpoint</td><td>15–20 min</td><td>Set one timer per checkpoint rather than one long timer nobody watches.</td></tr>
+            <tr><td>Independent practice</td><td>20–30 min</td><td>The amber last minute becomes the cue to check work before handing in.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why a visual timer helps younger pupils</h2>
+      <p>“Five more minutes” means very little to a six-year-old, because clock time is still abstract. A shrinking ring or bar turns time into something they can see getting smaller: a nearly full ring means “lots of time”, a thin sliver means “nearly finished”. That picture works even before children can read numbers, and it does not rely on colour alone — the ring, the bar, the big digits and the words (“Last minute”, “Last 10 seconds”) all say the same thing in different ways.</p>
+      <p>The traffic-light states add a shared routine. Green means work at your normal pace. Amber is the signal to finish the sentence you are on and start tidying. Red means pencils down soon. When the same colours and words appear every lesson, transitions get calmer because the screen — not the teacher's raised voice — carries the warning. For pupils who find sudden endings hard, that predictable amber minute is often the difference between a smooth finish and a meltdown.</p>
+      <p>A few habits make it work: start the timer only after instructions are finished, keep the promised time (use +1 minute openly rather than quietly letting it overrun), and let the chime — not repeated verbal countdowns — mark the end. If the class beats the timer, say so; beating the tidy-up timer is a small daily win worth celebrating.</p>
+
+      <h2>Teacher tips and common mistakes</h2>
+      <ul>
+        <li><strong>Setting time you do not mean.</strong> If 5 minutes always becomes 8, students stop trusting the ring. Set the real time and add a minute visibly when needed.</li>
+        <li><strong>Starting before instructions end.</strong> The countdown should start when work starts, or the first minute is spent listening instead of doing.</li>
+        <li><strong>Forgetting the label.</strong> A bare countdown invites “what are we doing again?”. The activity name above the digits prevents most of it.</li>
+        <li><strong>Sound surprises.</strong> Test the chime once at your classroom volume, and mute it for silent reading or tests where a sound would break concentration — the red display still signals the end.</li>
+        <li><strong>One long timer for a long task.</strong> Split a 30-minute project into 10-minute checkpoints with a quick check-in at each chime; attention resets at every finish line.</li>
+        <li><strong>Leaving it in a background tab.</strong> The timer counts by the wall clock, so it stays accurate even if you switch tabs — and the tab title keeps showing the remaining time.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>How do I show the timer fullscreen on the projector?</summary><p>Press the Fullscreen button (or the F key) and the countdown fills the screen with large, high-contrast digits students can read from the back. Press Esc or the exit button to leave fullscreen. If your browser blocks fullscreen, the timer expands to fill the window instead, so it still works on a smartboard.</p></details>
+        <details><summary>Can I change or mute the end sound?</summary><p>The chime is a gentle three-note tone made by your browser — there is no audio file to load. Use “Test the sound” to hear it at your classroom volume, and untick “Play a gentle sound” to mute it completely; the display still turns red and reads “Time's up” at zero. Your choice is remembered on this device.</p></details>
+        <details><summary>Does the timer keep working if I switch tabs or the laptop sleeps?</summary><p>Yes. The countdown is calculated from the actual clock time it should end, not by counting ticks, so switching tabs, minimising the window or a brief sleep cannot make it drift. When you return, the display shows the true remaining time, and the browser tab title shows it while the timer runs.</p></details>
+        <details><summary>Does it work offline?</summary><p>Once the page has loaded, the timer itself needs no connection — presets, countdown, fullscreen and sound all run on your device. You would only need the internet again to reload the page or open another tool.</p></details>
+        <details><summary>Is anything uploaded or saved about my class?</summary><p>No. There are no accounts and nothing is sent to a server. The only things stored are your last duration, activity label and sound choice, kept in this browser's localStorage so the timer is ready next lesson. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I add time or pause mid-activity?</summary><p>Yes — Pause freezes the countdown for interruptions and Resume continues it, and +1 minute extends a running or paused timer without restarting. The ring and bar grow to include the extra minute, so students can see the change.</p></details>
+      </div>
+      <p class="updated">Last updated 30 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Pair the timer with your saved class list</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon" style="background:#fde7f1;color:#be185d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="9" r="3.4"/><circle cx="15.5" cy="9" r="3.4"/><path d="M3 20c1.2-3 3.2-4.4 5.5-4.4S12.8 17 14 20M13 15.8c2.4-.4 4.9 1 6.2 4.2"/></svg></div>
+          <h3>Random Pair Generator</h3>
+          <p>Make fair partners for think-pair-share, then run the 2-minute preset while they talk.</p>
+          <a class="go" href="/random-pair-generator/">Make pairs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Split the class into balanced groups, then time each group's checkpoint.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>When the chime sounds, pick who shares first — fairly, with no repeats.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free, private classroom tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs. Free for classroom use.</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/timer.js" defer></script>
+</body>
+</html>
