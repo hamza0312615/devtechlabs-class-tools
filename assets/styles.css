@@ -441,3 +441,63 @@ label{font-size:.95rem}
 }
 
 label small,.hint{display:block;font-size:.8rem;font-weight:400;opacity:.75;margin-top:2px}
+
+/* Discussion prompt generator */
+.discussion-stage{background:linear-gradient(160deg,#1d0f42,#0b3532);color:#fff;
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:34px clamp(18px,4vw,44px) 38px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:520px}
+.discussion-meta{margin:0 0 14px;font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.discussion-prompt{margin:0;font-size:clamp(1.7rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;max-width:26ch}
+.discussion-stage h3{margin:30px 0 10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.14em;color:#5eead4}
+.discussion-starters{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px}
+.discussion-starters li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:8px 16px;font-weight:600;font-size:.98rem}
+.discussion-remaining{margin:20px 0 0;color:#d9d2f5;font-size:.92rem;min-height:1.4em}
+.discussion-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.discussion-stage:fullscreen{border-radius:0;min-height:100%}
+.discussion-stage:fullscreen .discussion-prompt{font-size:clamp(2.4rem,7vh,4.5rem)}
+.discussion-lists{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px 0 10px;align-items:start}
+.discussion-list{margin:0;padding-left:24px}
+.discussion-list li{margin-bottom:9px}
+@media (max-width:900px){.discussion-stage{min-height:0}.discussion-lists{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .discussion-stage{padding:26px 16px 30px}
+  .discussion-controls .btn{flex:1 1 42%}
+}
+@media print{
+  .discussion-stage,.discussion-controls{display:none!important}
+  .discussion-lists{display:block;padding:0}
+  #discussion-favourites-wrap{display:none!important}
+  .discussion-list-panel{box-shadow:none;border:0;padding:0}
+  #discussion-list-wrap:not([hidden]){display:block!important}
+}
+
+/* Random number generator */
+.numbers-stage{background:linear-gradient(160deg,#1d0f42,#0b3532);color:#fff;
+  border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:34px clamp(18px,4vw,44px) 38px;
+  text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:520px}
+.numbers-meta{margin:0 0 18px;font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.numbers-result{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:680px}
+.numbers-result li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:16px;padding:14px 22px;font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);
+  line-height:1.1;font-variant-numeric:tabular-nums;animation:pop .35s ease both;word-break:break-word}
+.numbers-result.numbers-single li{background:transparent;border:0;padding:0;
+  font-size:clamp(4.5rem,14vw,8rem);letter-spacing:-.03em}
+.numbers-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.numbers-stage:fullscreen{border-radius:0;min-height:100%}
+.numbers-stage:fullscreen .numbers-result.numbers-single li{font-size:clamp(6rem,22vh,12rem)}
+.numbers-history-row{padding:24px 0 10px}
+.numbers-history{margin:0;padding-left:24px}
+.numbers-history li{margin-bottom:7px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.numbers-stage{min-height:0}}
+@media (max-width:560px){
+  .numbers-stage{padding:26px 16px 30px}
+  .numbers-controls .btn{flex:1 1 42%}
+  .numbers-result li{padding:10px 16px}
+}
+@media print{
+  .numbers-controls{display:none!important}
+  .numbers-stage{background:#fff;color:#000;box-shadow:none;min-height:0}
+  .numbers-meta{color:#000}
+  .numbers-result li{border-color:#999;background:#fff;animation:none}
+}

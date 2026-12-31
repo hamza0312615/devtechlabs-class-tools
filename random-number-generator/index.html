@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Number Generator for Teachers</title>
+<meta name="description" content="Random number generator for teachers: pick a range, draw up to 100 numbers with or without repeats, project big, copy the list. Free, no sign-up.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/random-number-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Random Number Generator for the Classroom">
+<meta property="og:description" content="Draw fair random numbers for raffles, question picking and maths warm-ups — repeats on or off, sorted or in draw order, big on the projector.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/random-number-generator/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Random Number Generator for Teachers">
+<meta name="twitter:description" content="Pick a range, draw up to 100 numbers with or without repeats, and project them big. No accounts, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Random Number Generator","item":"https://class.devtechlabs.xyz/random-number-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to random numbers</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true">
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/random-team-generator/">Teams</a>
+      <a href="/tournament-bracket-generator/">Bracket</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/">Timer</a>
+      <a href="/discussion-prompt-generator/">Prompts</a>
+      <a href="/random-number-generator/" aria-current="page">Numbers</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Random Number Generator</p>
+    <h1>Random Number Generator for Teachers</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> set a minimum and maximum, choose how many numbers you want (up to 100), and press Generate. Turn repeats off when every number must be different — a raffle with three prizes, say — or leave them on for dice rolls and maths warm-ups. The result appears big enough to project, and Copy list puts it on your clipboard. It is free, needs no sign-up, and nothing is uploaded.</p></div>
+    <p class="lede">Numbered register, numbered questions, numbered raffle tickets: half of classroom fairness is just picking a number nobody can argue with. This generator draws in the open, on the projector, with the range written above the result so the class can see exactly what was drawn from.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> numbers are drawn in your browser and never sent anywhere. The history of your last draws lives only in this tab's memory — refresh the page and it is gone. If you would rather pick a student by name, use the <a href="/random-name-picker/">random name picker</a>; for teams and groups, the <a href="/random-group-generator/">group generator</a> shares your saved class list.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Choose your numbers</h2>
+      <p class="hint">Both ends of the range are included: 1 to 30 can draw 1 and can draw 30.</p>
+
+      <div class="field-row">
+        <div>
+          <label class="field" for="numbers-min">Minimum</label>
+          <input type="number" id="numbers-min" value="1" min="-999999" max="999999" step="1" inputmode="numeric">
+        </div>
+        <div>
+          <label class="field" for="numbers-max">Maximum</label>
+          <input type="number" id="numbers-max" value="30" min="-999999" max="999999" step="1" inputmode="numeric">
+        </div>
+      </div>
+
+      <label class="field" for="numbers-count">How many numbers</label>
+      <input type="number" id="numbers-count" value="1" min="1" max="100" step="1" inputmode="numeric">
+      <p class="hint" style="margin-top:8px">From 1 to 100 numbers in one draw.</p>
+
+      <div class="check-row">
+        <label><input type="checkbox" id="numbers-duplicates" checked> Allow repeats</label>
+      </div>
+      <p class="hint" style="margin-top:8px">Untick for a raffle or a set of different questions: no number can appear twice in one draw.</p>
+
+      <label class="field" for="numbers-sort">Order of results</label>
+      <select id="numbers-sort">
+        <option value="none" selected>Draw order</option>
+        <option value="asc">Smallest first</option>
+        <option value="desc">Largest first</option>
+      </select>
+
+      <label class="field" id="numbers-presets-label">Presets</label>
+      <div class="mini-actions" role="group" aria-labelledby="numbers-presets-label">
+        <button type="button" class="btn btn-ghost btn-small" data-numbers-preset="1-10">1–10</button>
+        <button type="button" class="btn btn-ghost btn-small" data-numbers-preset="1-100">1–100</button>
+        <button type="button" class="btn btn-ghost btn-small" data-numbers-preset="dice">Dice (1–6)</button>
+        <button type="button" class="btn btn-ghost btn-small" data-numbers-preset="coin">Coin flip</button>
+      </div>
+      <p class="hint" style="margin-top:8px">A preset sets the range and draws straight away. Coin flip draws Heads or Tails, each with a 1 in 2 chance.</p>
+      <p class="status" id="numbers-status" aria-live="polite"></p>
+    </div>
+
+    <div class="numbers-stage" id="numbers-stage">
+      <p class="numbers-meta" id="numbers-meta">1 to 30 · 1 number · repeats allowed</p>
+      <ul class="numbers-result numbers-single" id="numbers-result" aria-live="polite"><li>?</li></ul>
+      <div class="numbers-controls">
+        <button type="button" class="btn btn-primary" id="numbers-generate">Generate numbers</button>
+        <button type="button" class="btn btn-ghost" id="numbers-copy">Copy list</button>
+        <button type="button" class="btn btn-teal" id="numbers-fullscreen">Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap numbers-history-row">
+    <section class="panel" id="numbers-history-wrap" aria-labelledby="numbers-history-heading" hidden>
+      <h2 id="numbers-history-heading">Recent draws</h2>
+      <p class="hint">Your last 10 draws in this session only — kept in this tab's memory, never stored or uploaded.</p>
+      <ol class="numbers-history" id="numbers-history"></ol>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="numbers-clear-history">Clear history</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How the fairness works, in plain words</h2>
+      <p>Every draw starts from <code>crypto.getRandomValues</code>, the browser's cryptographically strong random source — the same family of randomness browsers use for security, seeded from the operating system. The ordinary <code>Math.random</code> is not used at all. That source produces whole numbers spread evenly across a huge range (0 to about 4.3 billion), and the tool then maps one of those values into your chosen range.</p>
+      <p>The mapping is where fairness is won or lost, so it is done carefully. Suppose you draw from 1 to 30. The huge range does not divide exactly by 30, so a careless mapping would give a few numbers one extra raw value each — a tiny edge, but an edge. Instead the tool uses <strong>rejection sampling</strong>: raw values in the uneven leftover at the very top are thrown away and redrawn, so every surviving value maps to each number from 1 to 30 exactly the same number of times. No number in your range is favoured, even slightly.</p>
+      <p>Honestly stated: this is pseudo-random, not a physical coin. A well-seeded generator produces values that are unpredictable in practice and evenly spread, which is what a classroom draw needs. What it cannot do is rescue a biased process around it — if you keep pressing Generate until a result you like appears, the draw is no longer fair, however good the randomness is. Agree the range and the rules first, draw once in front of the class, and keep the result.</p>
+
+      <h2>Classroom uses</h2>
+      <ul>
+        <li><strong>Class raffle.</strong> Give every student a number — register order works — set the range to your class size, untick Allow repeats, and draw as many numbers as you have prizes. Keep Draw order if first prize should go to the first number drawn. If you would rather see names, the <a href="/random-name-picker/">name picker</a> does the same job from your saved class list.</li>
+        <li><strong>Question picker.</strong> Number the questions in a textbook exercise or a quiz, then draw the ones the class will answer together. No repeats means no question is done twice; the <a href="/classroom-timer/">classroom timer</a> keeps each answer to its minute.</li>
+        <li><strong>Maths warm-up.</strong> Draw five numbers from 1 to 100 with repeats allowed and ask for the total, the mean, or the numbers in order. For younger students, 1–10 with two numbers makes instant addition and subtraction facts; negative ranges (try −20 to 20) make a good directed-numbers starter.</li>
+        <li><strong>Probability lessons.</strong> The Dice (1–6) and Coin flip presets draw one result at a time, honestly. Tally 60 dice rolls as a class and compare the counts with the expected 10 per face — the spread itself is the lesson. Pair it with a <a href="/discussion-prompt-generator/">discussion prompt</a> about what “fair” means when results cluster.</li>
+        <li><strong>Fair turns.</strong> Number the groups from the <a href="/random-group-generator/">group generator</a> and draw the presenting order, or draw a page number for a shared reader so nobody can claim you chose the easy page.</li>
+      </ul>
+
+      <div class="example-box">
+        <h3>Worked example: a three-prize raffle</h3>
+        <p>Ms Patel's class has 30 students and three prizes. Before drawing, she says the rules out loud: numbers 1 to 30 in register order, no repeats, first number drawn wins first prize. She sets Minimum 1, Maximum 30, How many 3, unticks Allow repeats, leaves the order on Draw order, and projects the stage fullscreen.</p>
+        <p>She presses Generate once. Suppose the draw is 19, 4, 26: student 19 chooses first, then 4, then 26. Because repeats were off, nobody can win twice; because the range was on screen before the draw, nobody can claim it changed afterwards. Each student had a 3 in 30 — 10% — chance of winning something, and a 1 in 30 chance of any specific prize position. She copies the list into her planner from Copy list, and the recent-draws history keeps the result visible for the rest of the lesson.</p>
+      </div>
+
+      <div class="example-box">
+        <h3>Worked example: a five-minute maths warm-up</h3>
+        <p>Mr Osei wants five two-digit numbers for a mean-and-range starter. He sets 1 to 100, How many 5, leaves repeats allowed (a repeated number is a fine teaching point, not a problem), and sorts Smallest first so the class can find the median quickly. The draw might be 12, 38, 41, 41, 87.</p>
+        <p>The class computes the range (87 − 12 = 75), the median (41) and the mean (219 ÷ 5 = 43.8), then argues about whether the repeated 41 should count twice in the mean — it should, because it was drawn twice. One draw, three statistics, and a genuine argument, all inside five minutes.</p>
+      </div>
+
+      <h2>What are the chances? A probability mini-table</h2>
+      <p>With a fair draw, every number in the range is equally likely, so the chance of one given number is 1 divided by how many numbers are in the range. Drawing several different numbers at once (repeats off) multiplies that chance by how many you draw.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Draw</th><th scope="col">Chance a given number comes up</th><th scope="col">As a percentage</th></tr></thead>
+          <tbody>
+            <tr><td>Coin flip (Heads)</td><td>1 in 2</td><td>50%</td></tr>
+            <tr><td>Dice, 1–6, one roll</td><td>1 in 6</td><td>about 16.7%</td></tr>
+            <tr><td>1–10, one number</td><td>1 in 10</td><td>10%</td></tr>
+            <tr><td>1–30, one number</td><td>1 in 30</td><td>about 3.3%</td></tr>
+            <tr><td>1–30, three different numbers</td><td>3 in 30</td><td>10%</td></tr>
+            <tr><td>1–100, one number</td><td>1 in 100</td><td>1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Note what the table does not say: after nine dice rolls with no six, the tenth roll still has a 1 in 6 chance of a six. Fair draws have no memory, which is exactly why a short run of repeats or clusters is normal and not evidence that the tool is broken.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Leaving repeats on for a raffle.</strong> One student can then win two prizes in a single draw. For prizes, presenters and question sets, untick Allow repeats before you draw.</li>
+        <li><strong>Asking for more different numbers than the range holds.</strong> Ten different numbers cannot come from 1 to 6. The tool refuses with an explanation rather than quietly repeating a number — widen the range or lower how many.</li>
+        <li><strong>Re-rolling until you like the result.</strong> This is the one move that makes a fair generator unfair. State the rules, draw once in view of the class, and keep what comes up.</li>
+        <li><strong>Sorting a prize draw.</strong> Smallest first looks tidy but destroys the order prizes were won in. Keep Draw order when position matters, and sort only for maths tasks and lists.</li>
+        <li><strong>Forgetting both ends count.</strong> A range of 1 to 30 contains 30 numbers, including 30 itself. If your register runs to 29, set the maximum to 29 or one draw in thirty will land on nobody.</li>
+        <li><strong>Expecting even spread in a handful of draws.</strong> Ten coin flips landing 8–2 is unremarkable. Judge fairness over hundreds of draws, not ten — or better, run the tally as a probability lesson.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Can the same number come up twice?</summary><p>Only if you allow it. With Allow repeats ticked, each number is drawn independently, like rolling a dice again — repeats are expected. Untick it and every number in one draw is different, which is what raffles and question sets need. Separate presses of Generate are always independent: yesterday's winner can win again today.</p></details>
+        <details><summary>Can I draw negative numbers?</summary><p>Yes. Set a negative minimum, for example −20 to 20 for a directed-numbers warm-up. The range can run from −999,999 to 999,999, and both ends are included in the draw.</p></details>
+        <details><summary>How many numbers can I draw at once?</summary><p>Up to 100 in one draw. With repeats off, you also cannot ask for more numbers than the range contains — the tool explains the problem instead of repeating a number or failing silently.</p></details>
+        <details><summary>Is the coin flip and dice preset really fair?</summary><p>Yes, in the same way as every other draw here: values come from the browser's cryptographically strong random source and are mapped into the range with rejection sampling, so Heads and Tails each have exactly a 1 in 2 chance and each dice face exactly 1 in 6. Short runs will still cluster — that is what fair randomness looks like.</p></details>
+        <details><summary>Where is my draw history saved?</summary><p>Nowhere permanent. The last 10 draws are kept in this tab's memory only, so you can show the class what was drawn earlier in the lesson. Refresh or close the tab and the history is gone; nothing is uploaded and there is no account. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I use this for a school raffle or prize draw?</summary><p>For a classroom raffle, yes — agree the range and rules in front of everyone, draw once on the projector, and copy the list as your record. For a public or paid-entry draw, check your school or local rules first: some require a witnessed physical draw or a certified system, and a classroom tool does not claim to be one.</p></details>
+      </div>
+
+      <h2>Reference</h2>
+      <p>For the random source behind every draw — what <code>crypto.getRandomValues</code> guarantees and how browsers seed it — see MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" rel="noopener">Crypto: getRandomValues() method</a>.</p>
+      <p class="updated">Last updated 31 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Pair numbers with names, groups and time</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Prefer names to register numbers? Pick a student fairly from your saved class list, with no repeats.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Make the groups first, then draw numbers to decide the presenting order — nobody argues with either.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <h3>Classroom Timer</h3>
+          <p>Draw a question number, then give the class one visible minute to answer it before the next draw.</p>
+          <a class="go" href="/classroom-timer/">Start the timer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free for classroom use — private tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/random-team-generator/">Random Team Generator</a></li>
+          <li><a href="/tournament-bracket-generator/">Tournament Bracket Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+          <li><a href="/discussion-prompt-generator/">Discussion Prompt Generator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs · Muhammad Hamza</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/numbers.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

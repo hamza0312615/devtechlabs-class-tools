@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discussion Prompt Generator for Classrooms</title>
+<meta name="description" content="Classroom discussion prompt generator: 96 original prompts by category and age, sentence starters, no-repeat shuffle, copy and print. No sign-up.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/discussion-prompt-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Discussion Prompt Generator for the Classroom">
+<meta property="og:description" content="96 original discussion prompts by category and age band, with sentence starters and a no-repeat shuffle. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/discussion-prompt-generator/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Discussion Prompt Generator for Teachers">
+<meta name="twitter:description" content="Pick a category and age band, project a prompt with sentence starters, and talk. No accounts, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Discussion Prompt Generator","item":"https://class.devtechlabs.xyz/discussion-prompt-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to discussion prompts</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true">
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/random-team-generator/">Teams</a>
+      <a href="/tournament-bracket-generator/">Bracket</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/">Timer</a>
+      <a href="/discussion-prompt-generator/" aria-current="page">Prompts</a>
+      <a href="/random-number-generator/">Numbers</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Discussion Prompt Generator</p>
+    <h1>Classroom Discussion Prompt Generator</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> choose a category and age band, and the tool deals you a discussion prompt from a bank of 96 original, teacher-reviewed prompts — with sentence starters on screen to help students begin. Press Next prompt for another: prompts never repeat until the whole matching set has been shown. It is free, needs no sign-up, and nothing is uploaded.</p></div>
+    <p class="lede">A good discussion needs a question worth arguing about and a way for every student to start speaking. Project one prompt, give the class a minute to think, pair them up, and let the sentence starters carry the first words.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> these prompts are a fixed, curated bank written for this site — not AI-generated, and no account is needed. The shuffle runs in your browser, and the only thing stored is your favourites list, kept in this browser's localStorage on this device. Pair a prompt with the <a href="/classroom-timer/">classroom timer</a>, the <a href="/random-pair-generator/">pair generator</a> or the <a href="/random-group-generator/">group generator</a>.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Choose your prompts</h2>
+      <p class="hint">Filter by category and age band, then deal prompts one at a time or make a list for the week.</p>
+
+      <label class="field" for="discussion-category">Category</label>
+      <select id="discussion-category">
+        <option value="all" selected>All categories</option>
+        <option value="would-you-rather">Would You Rather</option>
+        <option value="ethics-choices">Ethics &amp; Choices</option>
+        <option value="science-nature">Science &amp; Nature</option>
+        <option value="history-society">History &amp; Society</option>
+        <option value="books-stories">Books &amp; Stories</option>
+        <option value="money-work">Money &amp; Work</option>
+        <option value="technology">Technology</option>
+        <option value="kindness-community">Kindness &amp; Community</option>
+      </select>
+
+      <label class="field" for="discussion-age">Age band</label>
+      <select id="discussion-age">
+        <option value="all" selected>All ages</option>
+        <option value="younger">Younger (about 7–11)</option>
+        <option value="older">Older (about 12+)</option>
+      </select>
+      <p class="hint" style="margin-top:8px">Prompts marked for all ages appear in both bands, so a younger class still gets 64 prompts to choose from.</p>
+
+      <label class="field" id="discussion-list-label">Make a list</label>
+      <div class="mini-actions" role="group" aria-labelledby="discussion-list-label">
+        <button type="button" class="btn btn-ghost btn-small" id="discussion-list-5">List of 5</button>
+        <button type="button" class="btn btn-ghost btn-small" id="discussion-list-10">List of 10</button>
+        <button type="button" class="btn btn-ghost btn-small" id="discussion-copy-list">Copy list</button>
+        <button type="button" class="btn btn-ghost btn-small" id="discussion-print-list">Print list</button>
+      </div>
+      <p class="hint" style="margin-top:8px">A list is dealt from the same no-repeat deck, so a list of 10 never contains the same prompt twice — handy for a week of morning starters.</p>
+      <p class="status" id="discussion-status" aria-live="polite"></p>
+    </div>
+
+    <div class="discussion-stage" id="discussion-stage">
+      <p class="discussion-meta"><span id="discussion-meta-category">Would You Rather</span> · <span id="discussion-meta-age">All ages</span></p>
+      <p class="discussion-prompt" id="discussion-prompt" aria-live="polite">Would you rather explore the deep ocean or the surface of the Moon? What would you hope to find?</p>
+      <h3>Sentence starters</h3>
+      <ul class="discussion-starters" id="discussion-starters">
+        <li>I would choose … because …</li>
+        <li>The strongest reason for the other choice is …</li>
+        <li>I would change my mind if …</li>
+      </ul>
+      <p class="discussion-remaining" id="discussion-remaining"></p>
+      <div class="discussion-controls">
+        <button type="button" class="btn btn-primary" id="discussion-next">Next prompt</button>
+        <button type="button" class="btn btn-ghost" id="discussion-favourite">Save favourite</button>
+        <button type="button" class="btn btn-ghost" id="discussion-copy-prompt">Copy prompt</button>
+        <button type="button" class="btn btn-teal" id="discussion-fullscreen">Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap discussion-lists">
+    <section class="panel discussion-list-panel" id="discussion-list-wrap" aria-labelledby="discussion-list-heading" hidden>
+      <p class="print-title">Discussion prompts</p>
+      <h2 id="discussion-list-heading">Your prompt list</h2>
+      <ol class="discussion-list" id="discussion-list"></ol>
+    </section>
+    <section class="panel discussion-list-panel" id="discussion-favourites-wrap" aria-labelledby="discussion-favourites-heading" hidden>
+      <h2 id="discussion-favourites-heading">Favourites</h2>
+      <p class="hint">Saved only in this browser, on this device. Nothing is uploaded.</p>
+      <ul class="discussion-list" id="discussion-favourites"></ul>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="discussion-clear-favourites">Clear favourites</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How to run a discussion with one prompt</h2>
+      <p>The routine that makes a prompt work for the whole class — not just the confident few — is think-pair-share. It takes about five minutes from question to closing sentence.</p>
+      <ol>
+        <li><strong>Project the prompt and read it aloud.</strong> Leave the sentence starters on screen; they are part of the task, not decoration. Check the age band first — a prompt about borrowing money lands differently at age 8 and age 14, which is why the bank is filtered.</li>
+        <li><strong>Think (1 minute, silent).</strong> Everyone decides their first idea alone, ideally jotting a few words. Start a <a href="/classroom-timer/">1-minute classroom timer</a> so the silence has a visible end. Silent thinking time is what lets slower processors and quieter students arrive at the pair stage with something to say.</li>
+        <li><strong>Pair (2 minutes).</strong> Make fair partners with the <a href="/random-pair-generator/">random pair generator</a> — or use groups of four from the <a href="/random-group-generator/">group generator</a> for a meatier ethics prompt. Each partner speaks, and the listener must respond with a starter such as “I agree, and I would add …” or “I see it differently, because …”.</li>
+        <li><strong>Share (2 minutes).</strong> Pick who reports back with the <a href="/random-name-picker/">random name picker</a> so it is not always the same hands. Ask reporters to name their partner's idea as well as their own: “My partner said …, and it changed my mind because …”.</li>
+        <li><strong>Close with one sentence.</strong> Sum up the strongest reasons you heard on each side, or ask the class to vote and say what evidence would change their vote. Then press Next prompt tomorrow — the deck will not repeat today's question until the set is exhausted.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: a 6-minute morning starter</h3>
+        <p>Ms Okafor's class of 28 arrives unsettled after a wet break. She filters to Ethics &amp; Choices, Older, and deals a prompt: “Is it ever right to break a rule to help someone?” She projects it fullscreen with the starters, sets the <a href="/classroom-timer/">timer</a> for 1 minute of silent thinking, then makes pairs and restarts the timer for 2 minutes.</p>
+        <p>During pair talk she hears the starters doing their work — “Someone affected by this might feel …” slows down two students who were about to agree too quickly. For sharing, the <a href="/random-name-picker/">name picker</a> chooses three reporters; each must include their partner's view. She closes by collecting the class's own rule (“break a rule only to prevent harm, and own up afterwards”), saves the prompt to favourites for next term, and the lesson starts calm. Total time: about 6 minutes, and every student spoke.</p>
+      </div>
+
+      <h2>Sentence starters that carry the discussion</h2>
+      <p>Many students know what they think but stall on the first three words. A starter on screen removes that stall and quietly teaches the moves of a good discussion: give a reason, consider another view, say what would change your mind. Each category in the tool shows its own three starters; these are the general-purpose ones worth teaching first.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Discussion move</th><th scope="col">Sentence starter</th><th scope="col">When to use it</th></tr></thead>
+          <tbody>
+            <tr><td>Give your view</td><td>“I think … because …”</td><td>Opening a pair talk; the “because” forces a reason.</td></tr>
+            <tr><td>Add to a partner</td><td>“I agree, and I would add …”</td><td>Building on an idea instead of repeating it.</td></tr>
+            <tr><td>Disagree politely</td><td>“I see it differently, because …”</td><td>Challenging the idea, never the person.</td></tr>
+            <tr><td>Check understanding</td><td>“So you are saying … Is that right?”</td><td>Before responding, especially with a complex point.</td></tr>
+            <tr><td>Use evidence</td><td>“My evidence for that is …”</td><td>Science and history prompts, where claims need backing.</td></tr>
+            <tr><td>Change your mind</td><td>“I used to think …, but now I think …”</td><td>Closing a discussion; makes changing your mind a success.</td></tr>
+            <tr><td>Report a partner</td><td>“My partner said …, and it convinced me because …”</td><td>Whole-class sharing, so quieter voices are heard too.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What is in the prompt bank?</h2>
+      <p>There are 96 prompts, written for this site and reviewed for classroom use — no AI generation, no account wall, and nothing about your class is sent anywhere. Every category holds 12 prompts: 4 aimed at younger students (about 7–11), 4 at older students (about 12+), and 4 that work for all ages and appear in both bands. Because the deck deals each matching prompt once before reshuffling, a daily starter from one category runs for nearly two school weeks before any repeat.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Category</th><th scope="col">Prompts</th><th scope="col">Good for</th></tr></thead>
+          <tbody>
+            <tr><td>Would You Rather</td><td>12</td><td>Warm-ups and low-stakes choices that still demand a reason.</td></tr>
+            <tr><td>Ethics &amp; Choices</td><td>12</td><td>Fairness, honesty and rules — the richest arguments in the bank.</td></tr>
+            <tr><td>Science &amp; Nature</td><td>12</td><td>Evidence, testing ideas and decisions under uncertainty.</td></tr>
+            <tr><td>History &amp; Society</td><td>12</td><td>How people lived, and what the past asks of the present.</td></tr>
+            <tr><td>Books &amp; Stories</td><td>12</td><td>Reading lessons, book talk and creative writing sparks.</td></tr>
+            <tr><td>Money &amp; Work</td><td>12</td><td>Needs versus wants, fair pay and the world of jobs.</td></tr>
+            <tr><td>Technology</td><td>12</td><td>Phones, apps, AI and the rules a class sets for itself.</td></tr>
+            <tr><td>Kindness &amp; Community</td><td>12</td><td>Belonging, neighbours and small actions with big effects.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Always read a prompt before you project it. The bank is written to be safe for a general classroom, but only you know your students — if a question touches a live issue in your class, press Next prompt and use it another day, or save it to favourites for a planned lesson instead.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Skipping the silent think.</strong> Going straight to hands-up rewards the fastest talker. One quiet minute doubles the number of students with something to say.</li>
+        <li><strong>Letting pairs become one voice.</strong> Give each partner a turn and require a response starter; otherwise the confident student talks and the other nods.</li>
+        <li><strong>Choosing a prompt above the age band.</strong> A question about compulsory voting will stall most 8-year-olds, while “treehouse or blanket fort?” bores most 15-year-olds. Filter first, then deal.</li>
+        <li><strong>Treating starters as babyish.</strong> Older students use them too — they are the language of seminars and debates. Model one yourself when you close the discussion.</li>
+        <li><strong>Arguing to win.</strong> Praise a changed mind publicly (“I used to think …”) so students learn that discussion is for thinking, not scoring points.</li>
+        <li><strong>Running over time.</strong> A tight 5 minutes with a timer beats a drifting 15. Deal one prompt, run the routine, close with a sentence.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Are these prompts generated by AI?</summary><p>No. The 96 prompts are a fixed bank written and reviewed for this site. The tool only shuffles and filters them in your browser, so every prompt you see has been read by a person first — and you should still glance at it before projecting, because only you know your class.</p></details>
+        <details><summary>Will prompts repeat?</summary><p>Not until the matching set runs out. The tool deals prompts like a deck of cards: with all categories and ages selected you get all 96 before any repeat, and a single category gives you 12 (or 8 within one age band, since all-ages prompts join both bands). When the deck reshuffles, the first prompt is never the one you just saw.</p></details>
+        <details><summary>How do I make a list for the week?</summary><p>Choose a category and age band, then press List of 5 or List of 10. The list is dealt from the same no-repeat deck, so it never contains duplicates. Copy list puts it on your clipboard for a lesson plan, and Print list prints just the prompts, cleanly, for a desk copy or display.</p></details>
+        <details><summary>Where are my favourites saved?</summary><p>Only in this browser's localStorage, on this device — the same private storage the class list uses. Nothing is uploaded and there is no account, so favourites do not follow you to another computer. Clear favourites wipes them in one click. See the <a href="/privacy-policy/">privacy policy</a>.</p></details>
+        <details><summary>Can I project one prompt fullscreen?</summary><p>Yes. Press Fullscreen and the prompt fills the screen in large type with its sentence starters underneath, readable from the back of the room. Press Esc to leave fullscreen. It pairs well with the <a href="/classroom-timer/">classroom timer</a> in another tab for the think and pair stages.</p></details>
+        <details><summary>Which age band should I choose?</summary><p>Younger (about 7–11) keeps language concrete and choices close to a child's world; Older (about 12+) opens up abstract questions about rules, money and society. Prompts marked for all ages appear in both. If your class is mixed, start with all ages and press Next prompt past anything that does not fit.</p></details>
+      </div>
+
+      <h2>Reference</h2>
+      <p>For more on structuring class talk — think time before pair talk, and sentence starters that turn sharing into conversation — see Edutopia's <a href="https://www.edutopia.org/article/more-talking-math-class-please" rel="noopener">More Talking in Math Class, Please</a>, whose discussion routines apply well beyond maths.</p>
+      <p class="updated">Last updated 31 December 2026 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Run the discussion with your saved class list</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon" style="background:#fde7f1;color:#be185d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="9" r="3.4"/><circle cx="15.5" cy="9" r="3.4"/><path d="M3 20c1.2-3 3.2-4.4 5.5-4.4S12.8 17 14 20M13 15.8c2.4-.4 4.9 1 6.2 4.2"/></svg></div>
+          <h3>Random Pair Generator</h3>
+          <p>Make fair partners for the pair stage of think-pair-share, with no repeat partners.</p>
+          <a class="go" href="/random-pair-generator/">Make pairs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <h3>Classroom Timer</h3>
+          <p>One silent minute to think, two minutes to talk — a big visual countdown keeps both honest.</p>
+          <a class="go" href="/classroom-timer/">Start the timer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Choose who shares first, fairly and with no repeats, so every pair gets heard over time.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free for classroom use — private tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/random-team-generator/">Random Team Generator</a></li>
+          <li><a href="/tournament-bracket-generator/">Tournament Bracket Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+          <li><a href="/discussion-prompt-generator/">Discussion Prompt Generator</a></li>
+        <li><a href="/random-number-generator/">Random Number Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DevTech Labs · Muhammad Hamza</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/discussion.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

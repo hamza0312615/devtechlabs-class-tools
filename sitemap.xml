@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://class.devtechlabs.xyz/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://class.devtechlabs.xyz/random-group-generator/</loc>
@@ -31,6 +31,14 @@
   <url>
     <loc>https://class.devtechlabs.xyz/classroom-timer/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://class.devtechlabs.xyz/discussion-prompt-generator/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://class.devtechlabs.xyz/random-number-generator/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://class.devtechlabs.xyz/about/</loc>
