@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Jobs Chart Generator — Fair Rotation</title>
+<meta name="description" content="Classroom jobs chart generator with a provably fair rotation: every student does every job once per cycle. Printable wall chart and job cards, no sign-up.">
+<link rel="canonical" href="https://class.devtechlabs.xyz/classroom-jobs-chart-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevTech Labs Classroom Tools">
+<meta property="og:title" content="Classroom Jobs Chart Generator with Fair Rotation">
+<meta property="og:description" content="Paste your class list, edit the jobs, and print a rotating jobs chart where everyone gets every job — with the fairness totals shown. Free, no sign-up.">
+<meta property="og:url" content="https://class.devtechlabs.xyz/classroom-jobs-chart-generator/">
+<meta property="og:image" content="https://class.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://class.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Classroom Jobs Chart Generator">
+<meta name="twitter:description" content="A rotating classroom jobs chart that is fair by arithmetic, not by memory. Print the wall chart and job cards. No accounts, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6d28d9">
+<link rel="stylesheet" href="/assets/styles.css?v=20270101jobs">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Classroom Tools","item":"https://class.devtechlabs.xyz/"},
+{"@type":"ListItem","position":2,"name":"Classroom Jobs Chart Generator","item":"https://class.devtechlabs.xyz/classroom-jobs-chart-generator/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to jobs chart</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+      <img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true">
+      <span>Classroom Tools<small>by DevTech Labs</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/random-group-generator/">Groups</a>
+      <a href="/random-pair-generator/">Pairs</a>
+      <a href="/random-team-generator/">Teams</a>
+      <a href="/tournament-bracket-generator/">Bracket</a>
+      <a href="/seating-chart-generator/">Seating</a>
+      <a href="/random-name-picker/">Name Picker</a>
+      <a href="/classroom-timer/">Timer</a>
+      <a href="/discussion-prompt-generator/">Prompts</a>
+      <a href="/random-number-generator/">Numbers</a>
+      <a href="/classroom-jobs-chart-generator/" aria-current="page">Jobs</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap tool-hero">
+    <p class="breadcrumb"><a href="/">Classroom Tools</a> › Classroom Jobs Chart Generator</p>
+    <h1>Classroom Jobs Chart Generator</h1>
+    <div class="callout"><p><strong>Quick answer:</strong> paste your class list, edit the jobs, and get a rotating weekly jobs chart that is fair by arithmetic — over one full cycle every student does every job exactly once, with fairness totals shown. Print the wall chart and job cards. Free, no sign-up.</p></div>
+    <p class="lede">“I never get to be line leader” is hard to argue with from memory. A rotation you can point at ends the argument: the chart shows whose turn is coming, and the totals show the load is shared.</p>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span><strong>Private by design:</strong> your class list is the same saved list the <a href="/random-group-generator/">group generator</a> and <a href="/seating-chart-generator/">seating chart</a> use, kept only in this browser's localStorage on this device. Your job list is saved the same way. Nothing is uploaded and there is no account.</span>
+    </p>
+  </div>
+
+  <div class="wrap tool-shell">
+    <div class="panel">
+      <h2>Build your jobs chart</h2>
+      <p class="hint">Names and jobs, one per line. The chart rebuilds as you type.</p>
+
+      <label class="field" for="jobs-names">Class list (one name per line)</label>
+      <textarea id="jobs-names" rows="8" placeholder="Ava&#10;Ben&#10;Chloe&#10;Dev&#10;…" autocomplete="off" spellcheck="false"></textarea>
+      <p class="hint" id="jobs-count"></p>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="jobs-sample">Load a sample class</button>
+      </div>
+
+      <label class="field" for="jobs-list">Classroom jobs (one per line)</label>
+      <textarea id="jobs-list" rows="8" autocomplete="off" spellcheck="false"></textarea>
+      <div class="mini-actions">
+        <button type="button" class="btn btn-ghost btn-small" id="jobs-starter">Reset starter jobs</button>
+      </div>
+
+      <label class="field" for="jobs-weeks">Weeks to show (1–12)</label>
+      <input id="jobs-weeks" type="number" min="1" max="12" step="1" value="4" inputmode="numeric">
+
+      <label class="field" for="jobs-start">First week starts (optional)</label>
+      <input id="jobs-start" type="date">
+      <p class="hint" style="margin-top:8px">Leave the date empty to label columns Week 1, Week 2, … Set it to label each column with its Monday.</p>
+
+      <div class="mini-actions" role="group" aria-label="Chart actions">
+        <button type="button" class="btn btn-primary btn-small" id="jobs-print">Print chart + cards</button>
+        <button type="button" class="btn btn-ghost btn-small" id="jobs-copy">Copy chart</button>
+        <button type="button" class="btn btn-ghost btn-small" id="jobs-clear-swaps">Clear swaps</button>
+      </div>
+      <p class="hint" style="margin-top:8px">Someone absent or a job needs a different pair of hands? Tap two names in the same week to swap their jobs. Swaps stay inside one week, so the fairness totals never change.</p>
+      <p class="status" id="jobs-status" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <section class="panel" id="jobs-chart-wrap" aria-labelledby="jobs-chart-heading" hidden>
+        <p class="print-title">Classroom jobs chart</p>
+        <h2 id="jobs-chart-heading">Your rotating jobs chart</h2>
+        <p class="hint" id="jobs-summary"></p>
+        <div class="table-wrap">
+          <table class="data jobs-chart" id="jobs-chart"></table>
+        </div>
+        <div id="jobs-totals"></div>
+      </section>
+
+      <section class="panel" id="jobs-cards-wrap" aria-labelledby="jobs-cards-heading" hidden>
+        <h2 id="jobs-cards-heading">Job cards for week 1</h2>
+        <p class="hint">Print and cut along the card edges, or pin the whole sheet beside the door. Next week, the chart above already shows who takes over.</p>
+        <div class="jobs-cards" id="jobs-cards"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block faq-section" aria-labelledby="guide-heading">
+    <div class="wrap article">
+      <h2 id="guide-heading">How the fair rotation works</h2>
+      <p>Most job charts rotate by sliding every job one student down the list each week. That sounds fair and is not: with 24 students and 8 jobs, a slide-by-one chart gives jobs to the same first eleven students for the first four weeks while the rest of the class gets nothing — we checked the arithmetic before building this tool, and it is exactly the unfairness students complain about.</p>
+      <p>This chart instead advances by a <strong>rotation step</strong> chosen for your class size: a step that shares no common factor with the number of students, picked to keep per-student job totals as even as possible over 4, 6 and 12 weeks. Two guarantees follow. First, over a full cycle of as many weeks as you have students, every student does every job exactly once — no favourites, no forgotten names. Second, in any shorter window the totals under the chart stay close, and the tool shows you the exact counts so you can verify rather than trust.</p>
+      <ol>
+        <li><strong>Paste your class list once.</strong> It is saved in this browser and shared with the group, pair, team, seating and name-picker tools, so January setup takes a minute.</li>
+        <li><strong>Edit the jobs to match your room.</strong> Twelve starter jobs are loaded; delete what your class does not need and add your own. Fewer jobs than students is fine — resting weeks rotate too. More jobs than students means doubles, and the tool warns you.</li>
+        <li><strong>Choose how many weeks to show.</strong> Four weeks suits a monthly wall chart; twelve covers a term. Add a start date if you want real Mondays on the columns.</li>
+        <li><strong>Swap inside a week when life happens.</strong> Absence, a sprained wrist, a job that needs a steadier hand this week — tap two names in the same column to trade jobs. Totals are untouched.</li>
+        <li><strong>Print, pin, and stop re-deciding.</strong> The wall chart answers “whose job is it?” and the week-1 cards go on the pocket chart or door. When the cycle ends, the same chart simply starts again.</li>
+      </ol>
+
+      <div class="example-box">
+        <h3>Worked example: 24 students, 8 jobs, 4 weeks</h3>
+        <p>Ms Okafor's class has 24 students. She keeps 8 jobs — line leader, door holder, calendar helper, supply manager, paper passer, plant helper, board cleaner, messenger — and shows 4 weeks. The tool picks a rotation step of 7 for a class of 24.</p>
+        <p>Week 1 gives the 8 jobs to the first 8 names on her list. Week 2 jumps 7 places, so the jobs land mostly on students who rested in week 1; weeks 3 and 4 do the same. After 4 weeks, 32 job slots have been shared: every student has held 1 or 2 jobs, nobody has held 3, and nobody has been left out. If she extends the chart to the full 24-week cycle, each of her 24 students does each of the 8 jobs exactly once — line leader included, which settles the Monday-morning negotiation permanently.</p>
+      </div>
+
+      <h2>Classroom jobs worth rotating</h2>
+      <p>A job earns its place on the chart if it is real work the room needs weekly, visible enough that students can see it done, and safe for the age group. These twelve starters cover most rooms; the right column is where teachers usually customise.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Job</th><th scope="col">What they actually do</th><th scope="col">Suits</th></tr></thead>
+          <tbody>
+            <tr><td>Line leader</td><td>Leads the line to lunch, specials and dismissal; sets the pace and stops at agreed points.</td><td>All ages — the most contested job, so rotation matters most here.</td></tr>
+            <tr><td>Door holder</td><td>Holds doors for the class in the hallway and checks nobody is left behind.</td><td>All ages.</td></tr>
+            <tr><td>Calendar helper</td><td>Updates the date, day count and weather board each morning.</td><td>Younger classes especially.</td></tr>
+            <tr><td>Weather reporter</td><td>Reads the thermometer or forecast and reports to the class.</td><td>Younger and middle years.</td></tr>
+            <tr><td>Supply manager</td><td>Hands out and collects pencils, scissors, glue and rulers; reports what is running low.</td><td>All ages.</td></tr>
+            <tr><td>Paper passer</td><td>Distributes worksheets and collects finished work in register order.</td><td>All ages.</td></tr>
+            <tr><td>Plant helper</td><td>Waters plants on set days and reports dry soil or new leaves.</td><td>All ages, with a watering schedule.</td></tr>
+            <tr><td>Board cleaner</td><td>Wipes the board between lessons and keeps markers capped and working.</td><td>Middle years and up.</td></tr>
+            <tr><td>Lights helper</td><td>Manages lights and blinds for projector work and lining up.</td><td>Younger classes.</td></tr>
+            <tr><td>Messenger</td><td>Carries notes and registers to the office; collects deliveries for the class.</td><td>Students you trust in the corridor alone.</td></tr>
+            <tr><td>Librarian</td><td>Straightens the class library, shelves returns and flags damaged books.</td><td>All ages.</td></tr>
+            <tr><td>Floor checker</td><td>Final sweep for scraps, chairs tucked in and lost property before dismissal.</td><td>All ages — pair with a 2-minute <a href="/classroom-timer/">timer</a> tidy-up.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Older classes often swap in technology helper (devices, chargers, login cards), recycling monitor, homework collector and greeter. Keep the list to jobs you would genuinely miss if nobody did them — a chart padded with invented jobs teaches students the chart does not matter.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Rotating by memory.</strong> The confident students volunteer, the quiet ones disappear, and by half-term the same five children hold every visible job. A printed rotation with totals is the fix.</li>
+        <li><strong>More jobs than students.</strong> Doubles every week burn out keen students and make resting impossible. Aim for jobs at or below half the class size so everyone rests between turns.</li>
+        <li><strong>Changing the chart mid-cycle without a swap.</strong> Re-typing names or jobs restarts the pattern and can quietly repeat some students. Use same-week swaps for one-off changes instead.</li>
+        <li><strong>Jobs with no visible standard.</strong> “Tidy helper” fails; “floor checker: scraps in the bin, chairs tucked, lost property on the desk” succeeds. Say what done looks like, once, in week 1.</li>
+        <li><strong>Using jobs as punishment or reward.</strong> If a job can be taken away for behaviour, it stops being shared responsibility and becomes currency. Keep the rotation boring and unconditional.</li>
+        <li><strong>Printing names you would not pin up.</strong> The chart is meant for the wall, so use the names students go by in class. The list itself never leaves this browser — see the <a href="/privacy-policy/">privacy policy</a>.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Is the rotation really fair?</summary><p>Yes, and you do not have to take our word for it. The totals under the chart count every job each student holds in the weeks shown. Over a full cycle — as many weeks as you have students — the rotation step guarantees each student does each job exactly once, because the step shares no common factor with the class size. In shorter windows totals stay as even as the numbers allow; with 24 students and 8 jobs over 4 weeks, everyone holds 1 or 2 jobs.</p></details>
+        <details><summary>What if I have more jobs than students?</summary><p>Then some students must hold two jobs in the same week — arithmetic leaves no alternative, and the tool warns you when it happens. The rotation still cycles fairly, but most teachers trim the job list instead: eight to twelve real jobs for a class of 24–30 keeps resting weeks in the pattern.</p></details>
+        <details><summary>How do I handle an absent student?</summary><p>Tap their name in that week's column, then tap the name of a student who can cover, and the two swap jobs for that week only. The rest of the cycle is untouched and the fairness totals do not change. Clear swaps restores the pure rotation.</p></details>
+        <details><summary>Can I print just this week's jobs?</summary><p>Print chart + cards prints the full rotating chart and the week-1 job cards together, cleanly, without the rest of the page. Pin the chart for the month and cut the cards for a pocket chart or door display. Copy chart puts a tab-separated version on your clipboard for a spreadsheet or lesson plan.</p></details>
+        <details><summary>Where are my class list and jobs saved?</summary><p>Only in this browser's localStorage, on this device. The class list is shared with the other classroom tools here; the job list is saved for this tool. Nothing is uploaded, there is no account, and clearing your browser storage removes both. Because there is no account, your lists do not follow you to another computer.</p></details>
+        <details><summary>When should I restart the cycle?</summary><p>When the weeks run out, or when the class list changes enough that old totals no longer describe the class — a new term is the natural moment. Paste the updated list, keep the same jobs, and the new cycle starts from week 1 with fresh totals.</p></details>
+      </div>
+
+      <h2>Reference</h2>
+      <p>For why rotating real responsibilities works — ownership, accountability and student voice, not just a tidier room — see HMH's <a href="https://www.hmhco.com/blog/classroom-jobs-for-students" rel="noopener">Classroom Jobs for Students</a>, which also suggests building the job list with the class.</p>
+      <p class="updated">Last updated 1 January 2027 · Free tool by <a href="/about/">DevTech Labs</a> · <a href="/">All classroom tools</a></p>
+    </div>
+  </section>
+
+  <section class="block alt related-section" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Same saved class list, rest of the lesson</h2>
+      <div class="related related-3">
+        <article class="card tool-card">
+          <div class="icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="3" y="14" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>Seating Chart Generator</h3>
+          <p>New term, new seats: shuffle the same class list into a printable seating plan.</p>
+          <a class="go" href="/seating-chart-generator/">Build a seating chart <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="8" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg></div>
+          <h3>Random Group Generator</h3>
+          <p>Balanced groups by size or count, with keep-apart pairs, from the same saved list.</p>
+          <a class="go" href="/random-group-generator/">Generate groups <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="card tool-card">
+          <div class="icon icon-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4.5M12 12L5.5 16.5"/></svg></div>
+          <h3>Random Name Picker</h3>
+          <p>Fair turns for answering too: no-repeat picking so everyone is heard over time.</p>
+          <a class="go" href="/random-name-picker/">Pick a student <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="DevTech Labs Classroom Tools home">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#6d28d9"/><circle cx="22" cy="24" r="7" fill="#fff"/><circle cx="42" cy="24" r="7" fill="#fde68a"/><circle cx="32" cy="42" r="7" fill="#99f6e4"/></svg>
+          <span>Classroom Tools<small>by DevTech Labs</small></span>
+        </a>
+        <p class="footer-note">Free for classroom use — private tools for teachers. Your class list stays in your browser — always.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/random-group-generator/">Random Group Generator</a></li>
+          <li><a href="/random-pair-generator/">Random Pair Generator</a></li>
+          <li><a href="/random-team-generator/">Random Team Generator</a></li>
+          <li><a href="/tournament-bracket-generator/">Tournament Bracket Generator</a></li>
+          <li><a href="/seating-chart-generator/">Seating Chart Generator</a></li>
+          <li><a href="/random-name-picker/">Random Name Picker</a></li>
+          <li><a href="/classroom-timer/">Classroom Timer</a></li>
+          <li><a href="/discussion-prompt-generator/">Discussion Prompt Generator</a></li>
+          <li><a href="/random-number-generator/">Random Number Generator</a></li>
+          <li><a href="/classroom-jobs-chart-generator/">Classroom Jobs Chart Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 DevTech Labs · Muhammad Hamza</span>
+      <span>Names never leave your browser.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/jobs.js" defer></script>
+<script src="/assets/i18n.js?v=20270101jobs" defer></script>
+</body>
+</html>
