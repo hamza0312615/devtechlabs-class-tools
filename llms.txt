@@ -1,0 +1,21 @@
+# DevTech Labs Classroom Tools
+
+> Free calculators by DevTech Labs (founder: Muhammad Hamza). No sign-up; calculations run in the browser.
+
+## Pages
+- https://class.devtechlabs.xyz/
+- https://class.devtechlabs.xyz/random-group-generator/
+- https://class.devtechlabs.xyz/random-pair-generator/
+- https://class.devtechlabs.xyz/random-team-generator/
+- https://class.devtechlabs.xyz/tournament-bracket-generator/
+- https://class.devtechlabs.xyz/seating-chart-generator/
+- https://class.devtechlabs.xyz/random-name-picker/
+- https://class.devtechlabs.xyz/classroom-timer/
+- https://class.devtechlabs.xyz/discussion-prompt-generator/
+- https://class.devtechlabs.xyz/random-number-generator/
+- https://class.devtechlabs.xyz/classroom-jobs-chart-generator/
+- https://class.devtechlabs.xyz/about/
+- https://class.devtechlabs.xyz/contact/
+- https://class.devtechlabs.xyz/privacy-policy/
+- https://class.devtechlabs.xyz/terms/
+- https://class.devtechlabs.xyz/cookie-policy/
